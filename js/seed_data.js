@@ -216,11 +216,11 @@ const INITIAL_DATABASE = {
       "dashCodes": "",
       "symptoms": [],
       "driverSteps": [
-        "Don't turn off the truck. find some local truck for jumpstart and search for roadside"
+        "turn off the truck. find some local truck for jumpstart and search for roadside"
       ],
       "images": [],
       "notes": "",
-      "updatedAt": "2026-11-19T14:23:14.840Z"
+      "updatedAt": "2026-11-29T17:38:45.256Z"
     },
     {
       "id": "issue-1794837180707",
@@ -984,6 +984,57 @@ const INITIAL_DATABASE = {
       "images": [],
       "updatedAt": "2026-11-08T05:30:00Z",
       "shopUrgency": "scheduled_shop"
+    },
+    {
+      "id": "issue-1794758613670",
+      "categoryId": "trailer",
+      "title": "Trailer Hub Seal Leak Gasket",
+      "shopUrgency": "",
+      "dashCodes": "",
+      "symptoms": [],
+      "driverSteps": [
+        "Need to replace the outer hub gasket",
+        "TA Truck Service $99"
+      ],
+      "images": [
+        "uploads/img_ac3e78cb_image.png",
+        "uploads/img_b5040ea5_image.png"
+      ],
+      "notes": "",
+      "updatedAt": "2026-11-15T16:03:33.670Z"
+    },
+    {
+      "id": "issue-1794756150721",
+      "categoryId": "engine",
+      "title": "Check Engine",
+      "shopUrgency": "",
+      "dashCodes": "",
+      "symptoms": [],
+      "driverSteps": [
+        "turn off the truck and wait for 5-10 min then start the engine and let me know if it appear again"
+      ],
+      "images": [
+        "uploads/img_0b62933b_image.png"
+      ],
+      "notes": "",
+      "updatedAt": "2026-11-15T15:22:30.721Z"
+    },
+    {
+      "id": "issue-1794743191220",
+      "categoryId": "engine",
+      "title": "Engine Protection Performing Shutdown / Coolant Sensor",
+      "shopUrgency": "",
+      "dashCodes": "Engine Protection Performing Shutdown / Coolant Sensor",
+      "symptoms": [],
+      "driverSteps": [
+        "pull over on the side of the road and turn of the engine asap",
+        "check pls under the truck if there is coolant leakage"
+      ],
+      "images": [
+        "uploads/img_4ec7d439_image.png"
+      ],
+      "notes": "",
+      "updatedAt": "2026-11-15T11:46:31.221Z"
     }
   ],
   "trash": []
