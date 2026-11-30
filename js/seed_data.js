@@ -95,6 +95,27 @@ const INITIAL_DATABASE = {
   ],
   "issues": [
     {
+      "id": "issue-1796055517067",
+      "categoryId": "engine",
+      "title": "Manual Regeneration Not Allowed",
+      "shopUrgency": "",
+      "dashCodes": "",
+      "symptoms": [],
+      "driverSteps": [
+        "How to do regen with digital dashboard",
+        "https://youtu.be/etql8L62oqU?is=e4Piw7KcZxdWHZDd",
+        "",
+        "if didn't help, need to send to the shop for force regen"
+      ],
+      "images": [
+        "uploads/img_43f06a3c_image.png",
+        "uploads/img_3b335626_image.png",
+        "uploads/img_525a9977_image.png"
+      ],
+      "notes": "",
+      "updatedAt": "2026-11-30T16:18:37.068Z"
+    },
+    {
       "id": "issue-1795719397705",
       "categoryId": "trailer",
       "title": "Trailer Light indicating tire air leak",
