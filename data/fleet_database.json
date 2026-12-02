@@ -94,6 +94,20 @@
   ],
   "issues": [
     {
+      "id": "issue-1796062583045",
+      "categoryId": "engine",
+      "title": "8550, 8404 Can't do force regen",
+      "shopUrgency": "",
+      "dashCodes": "",
+      "symptoms": [],
+      "driverSteps": [
+        "❗ IMPORTANT:  shutdown kill switch for 15 min, or just wait will disappear with next regen"
+      ],
+      "images": [],
+      "notes": "",
+      "updatedAt": "2026-11-30T18:16:23.045Z"
+    },
+    {
       "id": "issue-1796055517067",
       "categoryId": "engine",
       "title": "Manual Regeneration Not Allowed",
@@ -236,11 +250,11 @@
       "dashCodes": "",
       "symptoms": [],
       "driverSteps": [
-        "turn off the truck. find some local truck for jumpstart and search for roadside"
+        "Don't turn off the truck. find some local truck for jumpstart and search for roadside"
       ],
       "images": [],
       "notes": "",
-      "updatedAt": "2026-11-29T17:38:45.256Z"
+      "updatedAt": "2026-11-19T14:23:14.840Z"
     },
     {
       "id": "issue-1794837180707",
@@ -553,7 +567,7 @@
       "dashCodes": "",
       "symptoms": [],
       "driverSteps": [
-        "GM   please complete PTI of the unit and send pictures",
+        "GM   please complete PTI of the unit and send pictures when you get a minute",
         "",
         "Make sure everything is covered from this list:",
         "",
@@ -580,7 +594,7 @@
           "type": "image"
         }
       ],
-      "updatedAt": "2026-11-19T15:56:07.906Z",
+      "updatedAt": "2026-12-02T13:48:13.568Z",
       "shopUrgency": "routine_sop",
       "notes": "RECOMMENDED COLD TIRE PRESSURES (Class 8 / 295/75R22.5):\n\nSteer Axle Tires: 115 PSI (Cold) [Acceptable range: 110 - 120 PSI]\nDrive Tandem Duals: 100 PSI (Cold) [Acceptable range: 95 - 105 PSI]\nTrailer Tandem Duals: 100 PSI (Cold) [Acceptable range: 95 - 105 PSI]\n\nHere's how to remove the wheel covers\nhttps://www.youtube.com/shorts/TPPX19PIUNc\n\nTire Thread Measuring tool\nVideo: https://www.youtube.com/shorts/rJGWEiNZmoc\n\nMinimum Depth: Drive tires (as well as trailer tires) must have a tread groove pattern depth of at least 2/32 of an inch. (Note: Steer tires require a minimum of 4/32 of an inch"
     },
@@ -1004,57 +1018,6 @@
       "images": [],
       "updatedAt": "2026-11-08T05:30:00Z",
       "shopUrgency": "scheduled_shop"
-    },
-    {
-      "id": "issue-1794758613670",
-      "categoryId": "trailer",
-      "title": "Trailer Hub Seal Leak Gasket",
-      "shopUrgency": "",
-      "dashCodes": "",
-      "symptoms": [],
-      "driverSteps": [
-        "Need to replace the outer hub gasket",
-        "TA Truck Service $99"
-      ],
-      "images": [
-        "uploads/img_ac3e78cb_image.png",
-        "uploads/img_b5040ea5_image.png"
-      ],
-      "notes": "",
-      "updatedAt": "2026-11-15T16:03:33.670Z"
-    },
-    {
-      "id": "issue-1794756150721",
-      "categoryId": "engine",
-      "title": "Check Engine",
-      "shopUrgency": "",
-      "dashCodes": "",
-      "symptoms": [],
-      "driverSteps": [
-        "turn off the truck and wait for 5-10 min then start the engine and let me know if it appear again"
-      ],
-      "images": [
-        "uploads/img_0b62933b_image.png"
-      ],
-      "notes": "",
-      "updatedAt": "2026-11-15T15:22:30.721Z"
-    },
-    {
-      "id": "issue-1794743191220",
-      "categoryId": "engine",
-      "title": "Engine Protection Performing Shutdown / Coolant Sensor",
-      "shopUrgency": "",
-      "dashCodes": "Engine Protection Performing Shutdown / Coolant Sensor",
-      "symptoms": [],
-      "driverSteps": [
-        "pull over on the side of the road and turn of the engine asap",
-        "check pls under the truck if there is coolant leakage"
-      ],
-      "images": [
-        "uploads/img_4ec7d439_image.png"
-      ],
-      "notes": "",
-      "updatedAt": "2026-11-15T11:46:31.221Z"
     }
   ],
   "trash": []
