@@ -355,6 +355,8 @@ const INITIAL_DATABASE = {
         "2) is there any coolant check light?",
         "3) https://youtu.be/dD6y21v4krk?si=ZutjNGpzHwrYRl-t",
         "",
+        "Regen: https://www.youtube.com/watch?v=a3lBFDMHCbw",
+        "",
         "Please unplug coolant sensor, wait for 5 minutes and start the truck again"
       ],
       "images": [
@@ -373,7 +375,7 @@ const INITIAL_DATABASE = {
         }
       ],
       "notes": "",
-      "updatedAt": "2026-12-06T18:05:54.701Z"
+      "updatedAt": "2026-12-06T18:19:31.914Z"
     },
     {
       "id": "issue-1794405064448",
