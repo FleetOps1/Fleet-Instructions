@@ -252,9 +252,16 @@
       "driverSteps": [
         "turn off the truck. find some local truck for jumpstart and search for roadside"
       ],
-      "images": [],
+      "images": [
+        {
+          "url": "uploads/img_6ed4dbd6_image.png",
+          "caption": "Starter Blocked",
+          "name": "image.png",
+          "type": "image"
+        }
+      ],
       "notes": "",
-      "updatedAt": "2026-11-19T14:23:14.840Z"
+      "updatedAt": "2026-12-02T19:09:42.574Z"
     },
     {
       "id": "issue-1794837180707",
