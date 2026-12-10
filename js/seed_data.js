@@ -95,6 +95,48 @@ const INITIAL_DATABASE = {
   ],
   "issues": [
     {
+      "id": "issue-1796922512135",
+      "categoryId": "trailer",
+      "title": "ABS Not Working Service Required",
+      "shopUrgency": "",
+      "dashCodes": "ABS Not Working Service Required",
+      "symptoms": [],
+      "driverSteps": [
+        "try to press the brakes 5-6 times it suppose to reset the abs light",
+        "",
+        "Reset ABS lights truck and trailer:",
+        "https://www.youtube.com/watch?v=oa9CMhZO1Nk"
+      ],
+      "images": [
+        "uploads/img_c89325c7_image.png"
+      ],
+      "notes": "",
+      "updatedAt": "2026-12-10T17:08:32.135Z"
+    },
+    {
+      "id": "issue-1796746484027",
+      "categoryId": "engine",
+      "title": "DPF Regen Prohibited Due to Fault Service Immediately",
+      "shopUrgency": "",
+      "dashCodes": "",
+      "symptoms": [],
+      "driverSteps": [
+        "Need to perform park regen",
+        "",
+        "https://youtu.be/a3lBFDMHCbw?si=0cG6JcgUuGCxdZ17"
+      ],
+      "images": [
+        {
+          "url": "uploads/img_3f41662c_image.png",
+          "caption": "DPF Regen Prohibited Due to Fault Service Immediately",
+          "name": "image.png",
+          "type": "image"
+        }
+      ],
+      "notes": "",
+      "updatedAt": "2026-12-08T16:17:54.134Z"
+    },
+    {
       "id": "issue-1796062583045",
       "categoryId": "engine",
       "title": "8550, 8404 Can't do force regen",
@@ -251,7 +293,7 @@ const INITIAL_DATABASE = {
       "dashCodes": "",
       "symptoms": [],
       "driverSteps": [
-        "turn off the truck. find some local truck for jumpstart and search for roadside"
+        "Don't turn off the truck. find some local truck for jumpstart and search for roadside"
       ],
       "images": [
         {
@@ -362,8 +404,6 @@ const INITIAL_DATABASE = {
         "2) is there any coolant check light?",
         "3) https://youtu.be/dD6y21v4krk?si=ZutjNGpzHwrYRl-t",
         "",
-        "Regen: https://www.youtube.com/watch?v=a3lBFDMHCbw",
-        "",
         "Please unplug coolant sensor, wait for 5 minutes and start the truck again"
       ],
       "images": [
@@ -373,16 +413,15 @@ const INITIAL_DATABASE = {
           "name": "image.png",
           "type": "image"
         },
-        "uploads/img_199f1a51_image.png",
         {
-          "url": "uploads/img_bfae4377_image.png",
-          "caption": "need to perform regen",
+          "url": "uploads/img_199f1a51_image.png",
+          "caption": "",
           "name": "image.png",
           "type": "image"
         }
       ],
       "notes": "",
-      "updatedAt": "2026-12-06T18:19:31.914Z"
+      "updatedAt": "2026-11-11T14:36:37.853Z"
     },
     {
       "id": "issue-1794405064448",
@@ -1029,57 +1068,6 @@ const INITIAL_DATABASE = {
       "images": [],
       "updatedAt": "2026-11-08T05:30:00Z",
       "shopUrgency": "scheduled_shop"
-    },
-    {
-      "id": "issue-1794758613670",
-      "categoryId": "trailer",
-      "title": "Trailer Hub Seal Leak Gasket",
-      "shopUrgency": "",
-      "dashCodes": "",
-      "symptoms": [],
-      "driverSteps": [
-        "Need to replace the outer hub gasket",
-        "TA Truck Service $99"
-      ],
-      "images": [
-        "uploads/img_ac3e78cb_image.png",
-        "uploads/img_b5040ea5_image.png"
-      ],
-      "notes": "",
-      "updatedAt": "2026-11-15T16:03:33.670Z"
-    },
-    {
-      "id": "issue-1794756150721",
-      "categoryId": "engine",
-      "title": "Check Engine",
-      "shopUrgency": "",
-      "dashCodes": "",
-      "symptoms": [],
-      "driverSteps": [
-        "turn off the truck and wait for 5-10 min then start the engine and let me know if it appear again"
-      ],
-      "images": [
-        "uploads/img_0b62933b_image.png"
-      ],
-      "notes": "",
-      "updatedAt": "2026-11-15T15:22:30.721Z"
-    },
-    {
-      "id": "issue-1794743191220",
-      "categoryId": "engine",
-      "title": "Engine Protection Performing Shutdown / Coolant Sensor",
-      "shopUrgency": "",
-      "dashCodes": "Engine Protection Performing Shutdown / Coolant Sensor",
-      "symptoms": [],
-      "driverSteps": [
-        "pull over on the side of the road and turn of the engine asap",
-        "check pls under the truck if there is coolant leakage"
-      ],
-      "images": [
-        "uploads/img_4ec7d439_image.png"
-      ],
-      "notes": "",
-      "updatedAt": "2026-11-15T11:46:31.221Z"
     }
   ],
   "trash": []
