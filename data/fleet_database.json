@@ -94,6 +94,28 @@
   ],
   "issues": [
     {
+      "id": "issue-1797360198628",
+      "categoryId": "truck_anatomy",
+      "title": "Windshield Water Strains Leakage",
+      "shopUrgency": "",
+      "dashCodes": "",
+      "symptoms": [],
+      "driverSteps": [
+        "This happens when the truck wasn't cooled down after a windshield replacement. ",
+        "We need to reseal the windshield"
+      ],
+      "images": [
+        {
+          "url": "uploads/img_d3b180f9_image.png",
+          "caption": "water strains",
+          "name": "image.png",
+          "type": "image"
+        }
+      ],
+      "notes": "",
+      "updatedAt": "2026-12-15T18:43:18.629Z"
+    },
+    {
       "id": "issue-1796922512135",
       "categoryId": "trailer",
       "title": "ABS Not Working Service Required",
