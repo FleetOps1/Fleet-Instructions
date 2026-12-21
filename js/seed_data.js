@@ -95,6 +95,24 @@ const INITIAL_DATABASE = {
   ],
   "issues": [
     {
+      "id": "issue-1797878789315",
+      "categoryId": "trailer",
+      "title": "Trailer Tandem",
+      "shopUrgency": "",
+      "dashCodes": "",
+      "symptoms": [],
+      "driverSteps": [
+        "Driver is unable to unlock the tandem to slide them to the back",
+        "",
+        "Apply trailer parking brake, wait 5 minutes, let it pump air in trailer airtanks, and than try again"
+      ],
+      "images": [
+        "uploads/img_7eebecfe_image.png"
+      ],
+      "notes": "",
+      "updatedAt": "2026-12-21T18:46:29.315Z"
+    },
+    {
       "id": "issue-1797360198628",
       "categoryId": "truck_anatomy",
       "title": "Windshield Water Strains Leakage",
@@ -114,7 +132,7 @@ const INITIAL_DATABASE = {
         }
       ],
       "notes": "",
-      "updatedAt": "2026-12-15T18:43:18.629Z"
+      "updatedAt": "2026-12-15T18:43:48.762Z"
     },
     {
       "id": "issue-1796922512135",
