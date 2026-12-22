@@ -11,11 +11,128 @@ const AppState = {
     issues: []
   },
   serverMode: false,
+  serverType: null,
   selectedCategory: 'all',
   selectedUrgency: 'all',
   searchQuery: '',
   currentIssue: null
 };
+
+const SYNC_PWD_STORAGE_KEY = 'fleetops_sync_pwd';
+let _syncPwdResolver = null;
+
+function getStoredSyncPassword() {
+  try {
+    return sessionStorage.getItem(SYNC_PWD_STORAGE_KEY) || '';
+  } catch (e) {
+    return '';
+  }
+}
+
+function setStoredSyncPassword(pwd) {
+  try {
+    if (pwd) sessionStorage.setItem(SYNC_PWD_STORAGE_KEY, pwd);
+    else sessionStorage.removeItem(SYNC_PWD_STORAGE_KEY);
+  } catch (e) {}
+}
+
+function getSyncHeaders(extra = {}) {
+  const headers = { ...extra };
+  if (AppState.serverType === 'cloudflare') {
+    const pwd = getStoredSyncPassword();
+    if (pwd) headers['X-Sync-Password'] = pwd;
+  }
+  return headers;
+}
+
+function ensureSyncPassword(forcePrompt = false) {
+  if (AppState.serverType !== 'cloudflare') return Promise.resolve('');
+  const existing = getStoredSyncPassword();
+  if (existing && !forcePrompt) return Promise.resolve(existing);
+
+  return new Promise((resolve) => {
+    _syncPwdResolver = resolve;
+    const modal = document.getElementById('syncPasswordModal');
+    const input = document.getElementById('syncPasswordInput');
+    const errEl = document.getElementById('syncPasswordError');
+    if (!modal || !input) {
+      const entered = window.prompt('Enter password to push changes to GitHub:');
+      if (entered) setStoredSyncPassword(entered);
+      resolve(entered || null);
+      return;
+    }
+    input.value = '';
+    if (errEl) {
+      errEl.style.display = 'none';
+      errEl.textContent = '';
+    }
+    modal.classList.add('active');
+    setTimeout(() => input.focus(), 60);
+    input.onkeydown = (ev) => {
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        submitSyncPasswordModal();
+      } else if (ev.key === 'Escape') {
+        ev.preventDefault();
+        cancelSyncPasswordModal();
+      }
+    };
+  });
+}
+
+async function submitSyncPasswordModal() {
+  const modal = document.getElementById('syncPasswordModal');
+  const input = document.getElementById('syncPasswordInput');
+  const errEl = document.getElementById('syncPasswordError');
+  const btn = document.getElementById('syncPasswordSubmitBtn');
+  if (!input) return;
+
+  const pwd = input.value.trim();
+  if (!pwd) {
+    if (errEl) {
+      errEl.textContent = 'Please enter the password.';
+      errEl.style.display = 'block';
+    }
+    return;
+  }
+
+  if (btn) btn.disabled = true;
+  try {
+    const res = await fetch('/api/verify-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Sync-Password': pwd },
+      body: JSON.stringify({ password: pwd })
+    });
+    if (!res.ok) {
+      if (errEl) {
+        errEl.textContent = 'Incorrect password. Please try again.';
+        errEl.style.display = 'block';
+      }
+      input.select();
+      return;
+    }
+    setStoredSyncPassword(pwd);
+    if (modal) modal.classList.remove('active');
+    const resolver = _syncPwdResolver;
+    _syncPwdResolver = null;
+    if (resolver) resolver(pwd);
+  } catch (err) {
+    if (errEl) {
+      errEl.textContent = 'Connection error verifying password.';
+      errEl.style.display = 'block';
+    }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function cancelSyncPasswordModal() {
+  const modal = document.getElementById('syncPasswordModal');
+  if (modal) modal.classList.remove('active');
+  const resolver = _syncPwdResolver;
+  _syncPwdResolver = null;
+  if (resolver) resolver(null);
+}
 
 // Attachment & Media helper functions (Images, PDFs, Word, Excel, CSV, ZIP, etc.)
 function getAttachmentUrl(item) {
@@ -291,14 +408,19 @@ async function checkServerAndLoadData() {
     const res = await fetch('/api/status', { cache: 'no-store' });
     if (res.ok) {
       const data = await res.json();
-      if (data.mode === 'local_server') {
+      if (data.mode === 'local_server' || data.mode === 'cloudflare') {
         AppState.serverMode = true;
-        updateConnectionStatus('server', 'Auto-Sync Active', 'Local Server Active: All edits, categories & files auto-saved to project folder');
-        // Auto-pull latest changes from GitHub before loading data
-        try {
-          await fetch('/api/git-pull', { method: 'POST' });
-        } catch (pullErr) {
-          console.warn('Auto-pull skipped or failed:', pullErr);
+        AppState.serverType = data.mode;
+        if (data.mode === 'cloudflare') {
+          updateConnectionStatus('server', 'Cloud Auto-Sync', 'Live Cloud Mode: Changes push directly to GitHub (password protected)');
+        } else {
+          updateConnectionStatus('server', 'Auto-Sync Active', 'Local Server Active: All edits, categories & files auto-saved to project folder');
+          // Auto-pull latest changes from GitHub before loading data
+          try {
+            await fetch('/api/git-pull', { method: 'POST' });
+          } catch (pullErr) {
+            console.warn('Auto-pull skipped or failed:', pullErr);
+          }
         }
         await loadFromServer();
         await runDatabaseMigrations();
@@ -344,10 +466,15 @@ function startServerHeartbeat() {
       const res = await fetch('/api/status', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
-        if (data.mode === 'local_server') {
+        if (data.mode === 'local_server' || data.mode === 'cloudflare') {
+          AppState.serverType = data.mode;
           if (!AppState.serverMode) {
             AppState.serverMode = true;
-            updateConnectionStatus('server', 'Auto-Sync Active', 'Local Server Active: All edits, categories & files auto-saved to project folder');
+            if (data.mode === 'cloudflare') {
+              updateConnectionStatus('server', 'Cloud Auto-Sync', 'Live Cloud Mode: Changes push directly to GitHub (password protected)');
+            } else {
+              updateConnectionStatus('server', 'Auto-Sync Active', 'Local Server Active: All edits, categories & files auto-saved to project folder');
+            }
             // Auto-persist any offline changes saved while server was offline
             try {
               await persistDatabase(true);
@@ -371,10 +498,16 @@ async function manualReconnectServer() {
     const res = await fetch('/api/status', { cache: 'no-store' });
     if (res.ok) {
       const data = await res.json();
-      if (data.mode === 'local_server') {
+      if (data.mode === 'local_server' || data.mode === 'cloudflare') {
         AppState.serverMode = true;
-        updateConnectionStatus('server', 'Auto-Sync Active', 'Connected! All edits & photos save directly to project folder');
-        showToast('✓ Connected to Local FleetOps Server!', 'success');
+        AppState.serverType = data.mode;
+        if (data.mode === 'cloudflare') {
+          updateConnectionStatus('server', 'Cloud Auto-Sync', 'Live Cloud Mode: Changes push directly to GitHub (password protected)');
+          showToast('✓ Connected to Live Cloud FleetOps!', 'success');
+        } else {
+          updateConnectionStatus('server', 'Auto-Sync Active', 'Connected! All edits & photos save directly to project folder');
+          showToast('✓ Connected to Local FleetOps Server!', 'success');
+        }
         await persistDatabase(true);
         return;
       }
@@ -731,14 +864,42 @@ async function persistDatabase(silent = false) {
   saveToIndexedDB(AppState.db);
 
   if (AppState.serverMode) {
+    if (AppState.serverType === 'cloudflare') {
+      const existingPwd = getStoredSyncPassword();
+      if (!existingPwd) {
+        if (silent) return false;
+        const entered = await ensureSyncPassword();
+        if (!entered) {
+          showToast('Saved locally only — password required to push to GitHub.', 'warning');
+          return false;
+        }
+      }
+    }
+
     try {
       const res = await fetch('/api/database', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getSyncHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(AppState.db, null, 2)
       });
+      if (res.status === 401 && AppState.serverType === 'cloudflare') {
+        setStoredSyncPassword('');
+        if (!silent) {
+          const retryPwd = await ensureSyncPassword(true);
+          if (retryPwd) return persistDatabase(false);
+          showToast('Password required to push to GitHub.', 'warning');
+        }
+        return false;
+      }
       if (res.ok) {
-        if (!silent) showToast('Saved to data/fleet_database.json', 'success');
+        if (!silent) {
+          showToast(
+            AppState.serverType === 'cloudflare'
+              ? '✓ Saved & pushed to GitHub!'
+              : 'Saved to data/fleet_database.json',
+            'success'
+          );
+        }
         return true;
       }
     } catch (err) {
@@ -2199,21 +2360,26 @@ async function processImageFile(file) {
     let fileUrl = base64;
 
     if (AppState.serverMode) {
-      try {
-        const res = await fetch('/api/upload', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            fileName: fileName,
-            base64: base64
-          })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          fileUrl = data.url;
+      if (AppState.serverType === 'cloudflare' && !getStoredSyncPassword()) {
+        await ensureSyncPassword();
+      }
+      if (AppState.serverType !== 'cloudflare' || getStoredSyncPassword()) {
+        try {
+          const res = await fetch('/api/upload', {
+            method: 'POST',
+            headers: getSyncHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({
+              fileName: fileName,
+              base64: base64
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            fileUrl = data.url;
+          }
+        } catch (err) {
+          console.warn('Server upload failed, storing base64', err);
         }
-      } catch (err) {
-        console.warn('Server upload failed, storing base64', err);
       }
     }
 
@@ -2402,18 +2568,23 @@ async function processFilesAndSaveToCurrent(files) {
 
     let fileUrl = base64;
     if (AppState.serverMode) {
-      try {
-        const res = await fetch('/api/upload', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ fileName: fileName, base64: base64 })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          fileUrl = data.url;
+      if (AppState.serverType === 'cloudflare' && !getStoredSyncPassword()) {
+        await ensureSyncPassword();
+      }
+      if (AppState.serverType !== 'cloudflare' || getStoredSyncPassword()) {
+        try {
+          const res = await fetch('/api/upload', {
+            method: 'POST',
+            headers: getSyncHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ fileName: fileName, base64: base64 })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            fileUrl = data.url;
+          }
+        } catch (err) {
+          console.warn('Server upload failed, using data URL fallback', err);
         }
-      } catch (err) {
-        console.warn('Server upload failed, using data URL fallback', err);
       }
     }
 
@@ -2769,9 +2940,15 @@ async function triggerWebGitPush() {
   try {
     const statusRes = await fetch('/api/status', { cache: 'no-store' });
     if (statusRes.ok) {
+      const statusData = await statusRes.json();
       serverAlive = true;
       AppState.serverMode = true;
-      updateConnectionStatus('server', 'Auto-Sync Active', 'Local Server Active: All edits, categories & files auto-saved to project folder');
+      AppState.serverType = statusData.mode || 'local_server';
+      if (AppState.serverType === 'cloudflare') {
+        updateConnectionStatus('server', 'Cloud Auto-Sync', 'Live Cloud Mode: Changes push directly to GitHub (password protected)');
+      } else {
+        updateConnectionStatus('server', 'Auto-Sync Active', 'Local Server Active: All edits, categories & files auto-saved to project folder');
+      }
     }
   } catch (e) {
     serverAlive = false;
@@ -2784,6 +2961,14 @@ async function triggerWebGitPush() {
     return;
   }
 
+  if (AppState.serverType === 'cloudflare') {
+    const pwd = await ensureSyncPassword();
+    if (!pwd) {
+      showToast('Push cancelled — password required.', 'warning');
+      return;
+    }
+  }
+
   try {
     if (btn) {
       btn.disabled = true;
@@ -2794,7 +2979,10 @@ async function triggerWebGitPush() {
     // First ensure database and offline cache are cleanly persisted to disk silently
     await persistDatabase(true);
 
-    const res = await fetch('/api/git-push', { method: 'POST' });
+    const res = await fetch('/api/git-push', {
+      method: 'POST',
+      headers: getSyncHeaders()
+    });
     if (res.ok) {
       const data = await res.json();
       if (data.success) {

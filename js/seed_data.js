@@ -34,7 +34,7 @@ const INITIAL_DATABASE = {
       "name": "Accidents",
       "icon": "alertTriangle",
       "color": "red",
-      "description": "Collision protocol, 911 police/EMS, 360° photo checklist, DOT drug & alcohol testing and towing"
+      "description": "Collision protocol, 911 police/EMS, 360В° photo checklist, DOT drug & alcohol testing and towing"
     },
     {
       "id": "engine",
@@ -122,7 +122,7 @@ const INITIAL_DATABASE = {
         "",
         "Cold weather is hard on diesel engines. Please use STP Diesel Treatment as directed to keep your fuel system clean, reduce smoke, and help with smoother cold-weather starts.",
         "",
-        "How to use: Pour the entire 200 ml bottle into a full fuel tank (one bottle treats 50–60 L / ~13–16 US gallons).",
+        "How to use: Pour the entire 200 ml bottle into a full fuel tank (one bottle treats 50вЂ“60 L / ~13вЂ“16 US gallons).",
         "",
         "How often: Use every 1,250 miles (2,000 km).",
         "",
@@ -247,7 +247,7 @@ const INITIAL_DATABASE = {
       "dashCodes": "",
       "symptoms": [],
       "driverSteps": [
-        "❗ IMPORTANT:  shutdown kill switch for 15 min, or just wait will disappear with next regen"
+        "вќ— IMPORTANT:  shutdown kill switch for 15 min, or just wait will disappear with next regen"
       ],
       "images": [],
       "notes": "",
@@ -285,7 +285,7 @@ const INITIAL_DATABASE = {
       "images": [
         "uploads/img_a794da53_image.png"
       ],
-      "notes": "That is the MTIS Indicator Light—short for Meritor Tire Inflation System (also commonly called an ATIS or Automatic Tire Inflation System light).",
+      "notes": "That is the MTIS Indicator LightвЂ”short for Meritor Tire Inflation System (also commonly called an ATIS or Automatic Tire Inflation System light).",
       "updatedAt": "2026-11-26T19:03:29.440Z"
     },
     {
@@ -297,7 +297,7 @@ const INITIAL_DATABASE = {
       "symptoms": [],
       "driverSteps": [
         "Pilot / Southern Tire Mart Account Number 32933",
-        "Love’s SRC account number 3741370"
+        "LoveвЂ™s SRC account number 3741370"
       ],
       "images": [],
       "notes": "",
@@ -326,7 +326,7 @@ const INITIAL_DATABASE = {
       "dashCodes": "",
       "symptoms": [],
       "driverSteps": [
-        "❗ IMPORTANT:  If driver has issues with transmission, need to stop and try to get any details on what's going on with the unit while driving and then send to dealrship, never local shop"
+        "вќ— IMPORTANT:  If driver has issues with transmission, need to stop and try to get any details on what's going on with the unit while driving and then send to dealrship, never local shop"
       ],
       "images": [
         "uploads/img_28ffbf9c_image.png",
@@ -762,7 +762,7 @@ const INITIAL_DATABASE = {
         "2) Need to install everything on the sub",
         "3) Make sure driver will send good pictures of SUB from all sides including fuel level at the moment of pickup/drop (if any external damages will be found make sure driver will mention it)",
         "4) Need to print out company decals, annual inspection and registration for the sub unit right after driver will start driving the sub. Company decals needs to be stick on both sides of the doors. AI and registration can be requested from the same Ryder you are getting the sub or any other Ryder",
-        "5) Copy the picture of SUB fuel level send it to “ABA fleet” tagging all the accounting with the date of drop/pickup and transponder# (prepass)",
+        "5) Copy the picture of SUB fuel level send it to вЂњABA fleetвЂќ tagging all the accounting with the date of drop/pickup and transponder# (prepass)",
         "6) Get Ryder email and send pictures of the pickup/drop THE SAME DAY. Example of the email (0101shop@ryder.com)"
       ],
       "images": [
@@ -841,7 +841,7 @@ const INITIAL_DATABASE = {
           "type": "image"
         }
       ],
-      "notes": "❗ IMPORTANT: All the damages to our unit send to this group: TRUCK & TRL DAMAGES\n\n🛑 DO NOT: In case if police is asking for the video just tell that you don't have an access, permission to do it and don't provide any files",
+      "notes": "вќ— IMPORTANT: All the damages to our unit send to this group: TRUCK & TRL DAMAGES\n\nрџ›‘ DO NOT: In case if police is asking for the video just tell that you don't have an access, permission to do it and don't provide any files",
       "updatedAt": "2026-11-17T18:40:30.941Z",
       "shopUrgency": "towing_accident"
     },
@@ -1037,11 +1037,11 @@ const INITIAL_DATABASE = {
         "Engine power slightly reduced"
       ],
       "driverSteps": [
-        "1. Safely park the truck in an open outdoor paved area. DO NOT park over dry grass or trash (exhaust gets up to 1100°F!).",
+        "1. Safely park the truck in an open outdoor paved area. DO NOT park over dry grass or trash (exhaust gets up to 1100В°F!).",
         "2. Shift transmission into NEUTRAL (N).",
         "3. Set tractor and trailer PARKING BRAKES (Yellow and Red valves pulled OUT).",
         "4. Release foot off brake and accelerator pedals completely. Disengage cruise control switch.",
-        "5. Engine coolant temperature must be at least 150°F (warm engine).",
+        "5. Engine coolant temperature must be at least 150В°F (warm engine).",
         "6. Locate the DPF REGEN dash toggle switch. Push and HOLD the switch for 5-7 seconds until you hear engine RPM increase to 1100-1400 RPM.",
         "7. DO NOT touch the pedals or shift lever during the cycle! The cycle takes 30-45 minutes.",
         "8. When finished, engine idle will return to 600 RPM and DPF light will turn OFF."
@@ -1104,7 +1104,7 @@ const INITIAL_DATABASE = {
       "title": "Frozen Air Lines & Trailer Brakes Locked in Winter",
       "dashCodes": "Trailer Won't Move | Wheels Dragging in Snow | Air Won't Reach Trailer",
       "symptoms": [
-        "Temperatures below 20°F (-7°C)",
+        "Temperatures below 20В°F (-7В°C)",
         "Red trailer air supply button pushed in, but trailer wheels stay locked and drag",
         "Air pressure gauges in tractor show full 120 PSI, but zero air reaches trailer"
       ],

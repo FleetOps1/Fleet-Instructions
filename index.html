@@ -696,6 +696,33 @@
     </svg>
   </button>
 
+  <!-- Modal: GitHub Sync Password Prompt (Cloud Mode) -->
+  <div id="syncPasswordModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 420px;">
+      <div class="modal-header">
+        <div class="modal-title" style="display: flex; align-items: center; gap: 8px;">
+          <span>🔒</span>
+          <span>Enter Password to Push to GitHub</span>
+        </div>
+        <button type="button" class="modal-close" onclick="cancelSyncPasswordModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5;">
+          Enter the FleetOps sync password to save changes and push updates directly to GitHub from any device.
+        </p>
+        <div class="form-group" style="margin-bottom: 8px;">
+          <label class="form-label" for="syncPasswordInput">Sync Password</label>
+          <input type="password" id="syncPasswordInput" class="form-input" placeholder="Enter password..." autocomplete="current-password" />
+        </div>
+        <div id="syncPasswordError" style="display: none; color: #ef4444; font-size: 0.82rem; font-weight: 600; margin-top: 6px;"></div>
+      </div>
+      <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="cancelSyncPasswordModal()">Cancel</button>
+        <button type="button" id="syncPasswordSubmitBtn" class="btn btn-primary btn-sm" onclick="submitSyncPasswordModal()">Unlock &amp; Push</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="toast-container"></div>
 
