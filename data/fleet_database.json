@@ -94,6 +94,22 @@
   ],
   "issues": [
     {
+      "id": "issue-1797955519701",
+      "categoryId": "fleet_instructions",
+      "title": "DVIR",
+      "shopUrgency": "",
+      "dashCodes": "DVIR template",
+      "symptoms": [],
+      "driverSteps": [
+        "It's your DVIR report in case DOT will stop you. Show it to them and tell that you were aware about the ISSUE and rolling to the shop to deal with it ",
+        "",
+        "https://app.trackproeld.com/reports/dvir-reports"
+      ],
+      "images": [],
+      "notes": "",
+      "updatedAt": "2026-12-22T16:05:19.701Z"
+    },
+    {
       "id": "issue-1797949689300",
       "categoryId": "engine",
       "title": "Diesel Treatment",
