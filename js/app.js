@@ -3211,6 +3211,24 @@ function setupEventListeners() {
     });
   }
 
+  // Strip rich HTML formatting (like <mark> highlight bolding/colors) when copying text from cards or guides
+  document.addEventListener('copy', (e) => {
+    const activeTag = document.activeElement ? document.activeElement.tagName : '';
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed) return;
+
+    const anchorEl = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+    if (anchorEl && (anchorEl.closest('#issuesGrid') || anchorEl.closest('#detailModalContent'))) {
+      const plainText = sel.toString();
+      if (plainText && e.clipboardData) {
+        e.clipboardData.setData('text/plain', plainText);
+        e.preventDefault();
+      }
+    }
+  });
+
   // Quick keyboard shortcut: '/' focuses the pinned search bar
   window.addEventListener('keydown', (e) => {
     if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
