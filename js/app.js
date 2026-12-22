@@ -412,8 +412,17 @@ async function checkServerAndLoadData() {
         AppState.serverMode = true;
         AppState.serverType = data.mode;
         if (data.mode === 'cloudflare') {
-          updateConnectionStatus('server', 'Cloud Auto-Sync', 'Live Cloud Mode: Changes push directly to GitHub (password protected)');
+          if (data.loginRequired && !data.authenticated) {
+            updateConnectionStatus('checking', 'Login Required', 'Sign in to access Freightliner FleetOps');
+            showAppLoginGate();
+            return;
+          }
+          hideAppLoginGate();
+          const logoutBtn = document.getElementById('btnAppLogout');
+          if (logoutBtn) logoutBtn.style.display = 'inline-flex';
+          updateConnectionStatus('server', 'Cloud Auto-Sync', 'Live Cloud Mode: Changes push directly to GitHub');
         } else {
+          hideAppLoginGate();
           updateConnectionStatus('server', 'Auto-Sync Active', 'Local Server Active: All edits, categories & files auto-saved to project folder');
           // Auto-pull latest changes from GitHub before loading data
           try {
@@ -438,6 +447,101 @@ async function checkServerAndLoadData() {
   await loadFromLocal();
   await runDatabaseMigrations();
   startServerHeartbeat();
+}
+
+function showAppLoginGate() {
+  const gate = document.getElementById('appLoginGate');
+  const userEl = document.getElementById('loginUsernameInput');
+  const pwdEl = document.getElementById('loginPasswordInput');
+  const errEl = document.getElementById('appLoginError');
+  if (errEl) {
+    errEl.style.display = 'none';
+    errEl.textContent = '';
+  }
+  if (pwdEl) pwdEl.value = '';
+  if (gate) {
+    gate.style.display = 'flex';
+    setTimeout(() => {
+      if (userEl && !userEl.value) userEl.focus();
+      else if (pwdEl) pwdEl.focus();
+    }, 60);
+  }
+}
+
+function hideAppLoginGate() {
+  const gate = document.getElementById('appLoginGate');
+  if (gate) gate.style.display = 'none';
+}
+
+async function submitAppLogin(event) {
+  if (event) event.preventDefault();
+  const userEl = document.getElementById('loginUsernameInput');
+  const pwdEl = document.getElementById('loginPasswordInput');
+  const errEl = document.getElementById('appLoginError');
+  const btn = document.getElementById('appLoginSubmitBtn');
+  if (!userEl || !pwdEl) return;
+
+  const username = userEl.value.trim();
+  const password = pwdEl.value.trim();
+  if (!username || !password) return;
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Signing in...';
+  }
+  if (errEl) errEl.style.display = 'none';
+
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.success) {
+      if (errEl) {
+        errEl.textContent = data.message || 'Invalid login or password.';
+        errEl.style.display = 'block';
+      }
+      pwdEl.select();
+      return;
+    }
+
+    setStoredSyncPassword(password);
+    hideAppLoginGate();
+    const logoutBtn = document.getElementById('btnAppLogout');
+    if (logoutBtn) logoutBtn.style.display = 'inline-flex';
+    updateConnectionStatus('server', 'Cloud Auto-Sync', 'Live Cloud Mode: Changes push directly to GitHub');
+    await loadFromServer();
+    await runDatabaseMigrations();
+    startServerHeartbeat();
+    showToast('✓ Signed in to Freightliner FleetOps!', 'success');
+  } catch (err) {
+    if (errEl) {
+      errEl.textContent = 'Network error signing in. Please try again.';
+      errEl.style.display = 'block';
+    }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Sign In';
+    }
+  }
+}
+
+async function logoutApp() {
+  try {
+    await fetch('/api/logout', { method: 'POST' });
+  } catch (e) {}
+  setStoredSyncPassword('');
+  AppState.db = { categories: [], issues: [] };
+  renderCategoryCards();
+  renderUrgencyPills();
+  renderIssuesList();
+  const logoutBtn = document.getElementById('btnAppLogout');
+  if (logoutBtn) logoutBtn.style.display = 'none';
+  updateConnectionStatus('checking', 'Locked', 'Sign in to access Freightliner FleetOps');
+  showAppLoginGate();
 }
 
 function updateConnectionStatus(type, text, tooltip) {

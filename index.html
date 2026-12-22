@@ -12,6 +12,41 @@
 </head>
 <body>
 
+  <!-- Full-Screen Login Gate (Shown on any new computer/browser before unlocking Cloud FleetOps) -->
+  <div id="appLoginGate" class="login-gate-overlay" style="display: none;">
+    <div class="login-gate-card">
+      <div class="login-gate-logo">
+        <div class="brand-logo-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 3h15v13H1z"/>
+            <path d="M16 8h4l3 3v5h-7V8z"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/>
+            <circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+        </div>
+        <div>
+          <h2 style="margin: 0; font-size: 1.25rem; font-weight: 800; color: var(--text-main);">Freightliner FleetOps</h2>
+          <p style="margin: 2px 0 0; font-size: 0.8rem; color: var(--text-muted);">Authorized Fleet Access Only</p>
+        </div>
+      </div>
+
+      <form id="appLoginForm" onsubmit="submitAppLogin(event)" autocomplete="on">
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label class="form-label" for="loginUsernameInput">Login</label>
+          <input type="text" id="loginUsernameInput" class="form-input" placeholder="Enter login..." autocomplete="username" required />
+        </div>
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label class="form-label" for="loginPasswordInput">Password</label>
+          <input type="password" id="loginPasswordInput" class="form-input" placeholder="Enter password..." autocomplete="current-password" required />
+        </div>
+        <div id="appLoginError" class="login-gate-error" style="display: none;"></div>
+        <button type="submit" id="appLoginSubmitBtn" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 11px 16px; font-size: 0.95rem;">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- Top Navigation Header -->
   <header class="app-header">
     <div class="header-container">
@@ -86,6 +121,11 @@
               <line x1="14" y1="11" x2="14" y2="17"></line>
             </svg>
             <span id="trashCountBadge" class="trash-count-badge">0</span>
+          </button>
+
+          <!-- Sign Out / Lock Button (Visible in Cloud Mode) -->
+          <button id="btnAppLogout" class="btn btn-secondary btn-sm" onclick="logoutApp()" title="Lock / Sign Out of FleetOps" style="display: none;">
+            🔒 Lock
           </button>
         </div>
       </div>

@@ -6,6 +6,7 @@
 
 const DEFAULT_REPO = 'FleetOps1/Fleet-Instructions';
 const DEFAULT_BRANCH = 'main';
+const SESSION_COOKIE_NAME = 'fleetops_session';
 
 const MIME_MAP = {
   png: 'image/png',
@@ -24,8 +25,51 @@ const MIME_MAP = {
   zip: 'application/zip'
 };
 
+function getCookieValue(request, name) {
+  const cookieHeader = request.headers.get('Cookie') || '';
+  for (const part of cookieHeader.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    if (part.slice(0, idx).trim() === name) {
+      return decodeURIComponent(part.slice(idx + 1).trim());
+    }
+  }
+  return '';
+}
+
+async function verifySessionCookie(request, expectedUser, secret) {
+  const rawToken = getCookieValue(request, SESSION_COOKIE_NAME);
+  if (!rawToken) return false;
+  const lastDot = rawToken.lastIndexOf('.');
+  if (lastDot === -1) return false;
+  const payload = rawToken.slice(0, lastDot);
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw',
+    enc.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(payload));
+  const sigHex = Array.from(new Uint8Array(sig))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+  if (rawToken !== `${payload}.${sigHex}`) return false;
+  const [user, expStr] = payload.split(':');
+  return user === expectedUser && Number.isFinite(Number(expStr)) && Date.now() <= Number(expStr);
+}
+
 export async function onRequestGet(context) {
   const { request, env, params } = context;
+
+  const expectedUser = env.AUTH_USERNAME || 'abacarriers';
+  const expectedPwd = env.SYNC_PASSWORD || '1337';
+  const sessionSecret = `${expectedUser}:${expectedPwd}:fleetops-session-v1`;
+  const ok = await verifySessionCookie(request, expectedUser, sessionSecret);
+  if (!ok) {
+    return new Response('Unauthorized', { status: 401 });
+  }
 
   // 1. Try deployed static asset first (fastest)
   try {

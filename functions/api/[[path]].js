@@ -1,17 +1,21 @@
 /**
  * Cloudflare Pages Function: /api/*
- * Enables live multi-PC access + GitHub auto-sync protected by SYNC_PASSWORD (1337).
+ * Enables live multi-PC access + GitHub auto-sync + per-browser login gate
+ * (Username: abacarriers, Password: 1337).
  */
 
 const DEFAULT_REPO = 'FleetOps1/Fleet-Instructions';
 const DEFAULT_BRANCH = 'main';
+const SESSION_COOKIE_NAME = 'fleetops_session';
+const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days per browser/computer
 
-function jsonResponse(data, status = 200) {
+function jsonResponse(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store'
+      'Cache-Control': 'no-store',
+      ...extraHeaders
     }
   });
 }
@@ -32,6 +36,76 @@ async function timingSafeVerify(provided, expected) {
     diff |= aBytes[i] ^ bBytes[i];
   }
   return diff === 0;
+}
+
+function getCookieValue(request, name) {
+  const cookieHeader = request.headers.get('Cookie') || '';
+  const parts = cookieHeader.split(';');
+  for (const part of parts) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    const k = part.slice(0, idx).trim();
+    if (k === name) {
+      return decodeURIComponent(part.slice(idx + 1).trim());
+    }
+  }
+  return '';
+}
+
+async function signValue(payload, secret) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw',
+    enc.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(payload));
+  const sigHex = Array.from(new Uint8Array(sig))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+  return `${payload}.${sigHex}`;
+}
+
+async function createSessionCookie(username, secret, request) {
+  const exp = Date.now() + SESSION_MAX_AGE * 1000;
+  const nonce = crypto.randomUUID().replace(/-/g, '').slice(0, 12);
+  const payload = `${username}:${exp}:${nonce}`;
+  const token = await signValue(payload, secret);
+  const isHttps = new URL(request.url).protocol === 'https:';
+  const secureFlag = isHttps ? '; Secure' : '';
+  return `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_MAX_AGE}${secureFlag}`;
+}
+
+async function verifySessionCookie(request, expectedUser, secret) {
+  const rawToken = getCookieValue(request, SESSION_COOKIE_NAME);
+  if (!rawToken) return false;
+  const lastDot = rawToken.lastIndexOf('.');
+  if (lastDot === -1) return false;
+
+  const payload = rawToken.slice(0, lastDot);
+  const expectedToken = await signValue(payload, secret);
+  const sigValid = await timingSafeVerify(rawToken, expectedToken);
+  if (!sigValid) return false;
+
+  const [user, expStr] = payload.split(':');
+  if (user !== expectedUser) return false;
+  const exp = Number(expStr);
+  if (!Number.isFinite(exp) || Date.now() > exp) return false;
+  return true;
+}
+
+async function isAuthorized(request, expectedUser, expectedPwd) {
+  const sessionSecret = `${expectedUser}:${expectedPwd}:fleetops-session-v1`;
+  if (await verifySessionCookie(request, expectedUser, sessionSecret)) {
+    return true;
+  }
+  const headerPwd = request.headers.get('X-Sync-Password') || '';
+  if (headerPwd && (await timingSafeVerify(headerPwd, expectedPwd))) {
+    return true;
+  }
+  return false;
 }
 
 function ghHeaders(token, accept = 'application/vnd.github+json') {
@@ -165,19 +239,90 @@ export async function onRequest(context) {
 
   const repo = env.GITHUB_REPO || DEFAULT_REPO;
   const branch = env.GITHUB_BRANCH || DEFAULT_BRANCH;
+  const expectedUser = env.AUTH_USERNAME || 'abacarriers';
   const expectedPwd = env.SYNC_PASSWORD || '1337';
+  const sessionSecret = `${expectedUser}:${expectedPwd}:fleetops-session-v1`;
 
   // 1. GET /api/status
   if (route === 'status' && method === 'GET') {
+    const authenticated = await verifySessionCookie(request, expectedUser, sessionSecret);
     return jsonResponse({
       status: 'ok',
       mode: 'cloudflare',
+      loginRequired: true,
+      authenticated,
       passwordRequired: true,
       gitConfigured: Boolean(env.GITHUB_TOKEN)
     });
   }
 
-  // 2. GET /api/database (always fetch fresh from GitHub so all PCs stay in sync)
+  // 2. POST /api/login
+  if (route === 'login' && method === 'POST') {
+    let username = '';
+    let password = '';
+    try {
+      const body = await request.json();
+      username = String(body?.username || '').trim();
+      password = String(body?.password || '').trim();
+    } catch {}
+
+    const [userOk, pwdOk] = await Promise.all([
+      timingSafeVerify(username.toLowerCase(), expectedUser.toLowerCase()),
+      timingSafeVerify(password, expectedPwd)
+    ]);
+
+    if (!userOk || !pwdOk) {
+      return jsonResponse(
+        { success: false, error: 'INVALID_CREDENTIALS', message: 'Invalid login or password.' },
+        401
+      );
+    }
+
+    const cookie = await createSessionCookie(expectedUser, sessionSecret, request);
+    return jsonResponse(
+      { success: true, authenticated: true },
+      200,
+      { 'Set-Cookie': cookie }
+    );
+  }
+
+  // 3. POST /api/logout
+  if (route === 'logout' && method === 'POST') {
+    const isHttps = new URL(request.url).protocol === 'https:';
+    const secureFlag = isHttps ? '; Secure' : '';
+    return jsonResponse(
+      { success: true, authenticated: false },
+      200,
+      { 'Set-Cookie': `${SESSION_COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secureFlag}` }
+    );
+  }
+
+  // 4. POST /api/verify-password
+  if (route === 'verify-password' && method === 'POST') {
+    let pwdToCheck = request.headers.get('X-Sync-Password') || '';
+    if (!pwdToCheck) {
+      try {
+        const body = await request.json();
+        pwdToCheck = body?.password || '';
+      } catch {}
+    }
+    const ok = await timingSafeVerify(pwdToCheck, expectedPwd);
+    if (!ok) {
+      return jsonResponse({ success: false, error: 'INVALID_PASSWORD', message: 'Incorrect password.' }, 401);
+    }
+    return jsonResponse({ success: true });
+  }
+
+  // Require valid browser session (or sync password header) for all data/write endpoints
+  const authorized = await isAuthorized(request, expectedUser, expectedPwd);
+  if (!authorized) {
+    return jsonResponse(
+      { success: false, error: 'UNAUTHORIZED', message: 'Please log in to access FleetOps.' },
+      401
+    );
+  }
+
+  // 5. GET /api/database (always fetch fresh from GitHub so all PCs stay in sync)
   if (route === 'database' && method === 'GET') {
     try {
       const ghUrl = `https://api.github.com/repos/${repo}/contents/data/fleet_database.json?ref=${encodeURIComponent(branch)}`;
@@ -199,40 +344,10 @@ export async function onRequest(context) {
       console.error('GitHub database fetch fallback:', err.message);
     }
 
-    // Fallback to static deployed asset
     return env.ASSETS.fetch(new Request(new URL('/data/fleet_database.json', request.url)));
   }
 
-  // Require password for all write / push endpoints
-  const providedPwd = request.headers.get('X-Sync-Password') || '';
-
-  // 3. POST /api/verify-password
-  if (route === 'verify-password' && method === 'POST') {
-    let pwdToCheck = providedPwd;
-    if (!pwdToCheck) {
-      try {
-        const body = await request.json();
-        pwdToCheck = body?.password || '';
-      } catch {}
-    }
-    const ok = await timingSafeVerify(pwdToCheck, expectedPwd);
-    if (!ok) {
-      return jsonResponse({ success: false, error: 'INVALID_PASSWORD', message: 'Incorrect password.' }, 401);
-    }
-    return jsonResponse({ success: true });
-  }
-
-  if (method === 'POST') {
-    const ok = await timingSafeVerify(providedPwd, expectedPwd);
-    if (!ok) {
-      return jsonResponse(
-        { success: false, error: 'INVALID_PASSWORD', message: 'Incorrect password. Enter 1337 to push changes to GitHub.' },
-        401
-      );
-    }
-  }
-
-  // 4. POST /api/git-pull (Cloud mode always reads live from GitHub)
+  // 6. POST /api/git-pull (Cloud mode always reads live from GitHub)
   if (route === 'git-pull' && method === 'POST') {
     return jsonResponse({ success: true, message: 'Synced with latest GitHub data.' });
   }
@@ -249,11 +364,10 @@ export async function onRequest(context) {
     );
   }
 
-  // 5. POST /api/database -> Commit fleet_database.json & seed_data.js atomically to GitHub
+  // 7. POST /api/database -> Commit fleet_database.json & seed_data.js atomically to GitHub
   if (route === 'database' && method === 'POST') {
     try {
       const bodyText = await request.text();
-      // Validate JSON before committing
       JSON.parse(bodyText);
 
       const seedContent = `// Seed Database for Offline / Standalone Fallback\r\nconst INITIAL_DATABASE = ${bodyText};\r\n`;
@@ -280,7 +394,7 @@ export async function onRequest(context) {
     }
   }
 
-  // 6. POST /api/upload -> Upload image/file directly to uploads/ in GitHub
+  // 8. POST /api/upload -> Upload image/file directly to uploads/ in GitHub
   if (route === 'upload' && method === 'POST') {
     try {
       const { fileName, base64 } = await request.json();
@@ -315,7 +429,7 @@ export async function onRequest(context) {
     }
   }
 
-  // 7. POST /api/git-push
+  // 9. POST /api/git-push
   if (route === 'git-push' && method === 'POST') {
     return jsonResponse({
       success: true,
