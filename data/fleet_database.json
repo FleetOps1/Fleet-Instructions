@@ -94,6 +94,53 @@
   ],
   "issues": [
     {
+      "id": "issue-1797949689300",
+      "categoryId": "engine",
+      "title": "Diesel Treatment",
+      "shopUrgency": "",
+      "dashCodes": "",
+      "symptoms": [],
+      "driverSteps": [
+        "Winter Safety Reminder: Use Diesel Treatment",
+        "",
+        "Cold weather is hard on diesel engines. Please use STP Diesel Treatment as directed to keep your fuel system clean, reduce smoke, and help with smoother cold-weather starts.",
+        "",
+        "How to use: Pour the entire 200 ml bottle into a full fuel tank (one bottle treats 50–60 L / ~13–16 US gallons).",
+        "",
+        "How often: Use every 1,250 miles (2,000 km).",
+        "",
+        "Safety: Keep away from heat, sparks, and open flames (no smoking), and wash your hands promptly with soap and water if it gets on your skin.",
+        "",
+        "Here's the video instruction:",
+        "https://www.youtube.com/watch?v=PVNFOyMPwtI"
+      ],
+      "images": [
+        {
+          "url": "uploads/img_15b8752b_image.png",
+          "caption": "STP Diesel Treatment",
+          "name": "image.png",
+          "type": "image"
+        }
+      ],
+      "notes": "",
+      "updatedAt": "2026-12-22T14:28:09.300Z"
+    },
+    {
+      "id": "issue-1797948974324",
+      "categoryId": "engine",
+      "title": "Air Tanks Drain",
+      "shopUrgency": "",
+      "dashCodes": "Drain Your Air Tanks Daily",
+      "symptoms": [],
+      "driverSteps": [
+        "Here's a quick video showing how to do it:",
+        "https://youtu.be/hqC64Xhlyrw?si=t1g51dEs5wj4akfm&t=34"
+      ],
+      "images": [],
+      "notes": "",
+      "updatedAt": "2026-12-22T14:16:14.324Z"
+    },
+    {
       "id": "issue-1797878789315",
       "categoryId": "trailer",
       "title": "Trailer Tandem",
