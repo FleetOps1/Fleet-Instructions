@@ -3188,6 +3188,11 @@ function setupEventListeners() {
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
       AppState.searchQuery = e.target.value;
+      // Search bar is global (and hides categories), so clear any prior category filter when typing
+      if (AppState.searchQuery.trim() && AppState.selectedCategory !== 'all') {
+        AppState.selectedCategory = 'all';
+        renderCategoryCards();
+      }
       if (clearBtn) {
         clearBtn.style.display = AppState.searchQuery ? 'inline-flex' : 'none';
       }
