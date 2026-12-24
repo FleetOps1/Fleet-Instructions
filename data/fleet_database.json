@@ -94,6 +94,27 @@
   ],
   "issues": [
     {
+      "id": "issue-1798126934522",
+      "categoryId": "engine",
+      "title": "Regeneration",
+      "shopUrgency": "",
+      "dashCodes": "To Start Regeneration Press Ok",
+      "symptoms": [],
+      "driverSteps": [
+        "Try this https://youtu.be/DCOkXXFvk1w"
+      ],
+      "images": [
+        {
+          "url": "uploads/img_fc709750_image.png",
+          "caption": "To Start Regeneration Press Ok",
+          "name": "image.png",
+          "type": "image"
+        }
+      ],
+      "notes": "",
+      "updatedAt": "2026-12-24T15:42:14.523Z"
+    },
+    {
       "id": "issue-1797955519701",
       "categoryId": "fleet_instructions",
       "title": "DVIR",
