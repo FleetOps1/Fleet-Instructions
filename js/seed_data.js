@@ -95,6 +95,22 @@ const INITIAL_DATABASE = {
   ],
   "issues": [
     {
+      "id": "issue-1798562296977",
+      "categoryId": "fleet_instructions",
+      "title": "Windshield Replacement at Parking Lot",
+      "shopUrgency": "",
+      "dashCodes": "",
+      "symptoms": [],
+      "driverSteps": [
+        "❗ IMPORTANT: ",
+        "",
+        "Always verify truck keys location with the driver before sending mobile service to parking ✅"
+      ],
+      "images": [],
+      "notes": "",
+      "updatedAt": "2026-12-29T16:38:16.977Z"
+    },
+    {
       "id": "issue-1798126934522",
       "categoryId": "engine",
       "title": "Regeneration",
