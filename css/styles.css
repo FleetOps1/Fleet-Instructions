@@ -3857,146 +3857,265 @@ body.light-theme .login-gate-error {
 }
 
 /* ========================================================
-   Apple Design System (HIG-Inspired Clean Layer)
-   System typography, frosted glass translucency, generous
-   squircle-feel radii, calm neutral palette, hairline borders.
+   Unslop Pass — Quiet Industrial Chrome (Freightliner FleetOps)
+   Direction: Dispatch manual / shop-floor precision.
+   Tinted slate neutrals, zero background glows, flat logo mark,
+   one disciplined safety-orange accent, calm 500–600 weights,
+   consistent 10px control radius, tabular numbers.
+   Credit: heydamir/unslop (CC BY 4.0)
    ======================================================== */
 :root {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
-  --surface-ring: inset 0 0.5px 0 0 rgba(255, 255, 255, 0.12);
-  --surface-ring-light: inset 0 0.5px 0 0 rgba(255, 255, 255, 0.95);
-  --apple-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --unslop-bg: #101214;
+  --unslop-surface: #171a1e;
+  --unslop-surface-hover: #1d2126;
+  --unslop-surface-sunken: #0d0f11;
+  --unslop-border: #272b31;
+  --unslop-border-strong: #383e47;
+  --unslop-text: #f1f3f5;
+  --unslop-muted: #9aa2ad;
+  --unslop-subtle: #6f7782;
+  --unslop-accent: #e05a19;
+  --unslop-accent-hover: #cc4e12;
+  --unslop-radius-control: 10px;
+  --unslop-radius-card: 12px;
+  --unslop-radius-modal: 16px;
 }
 
+/* 1. Quiet Canvas — remove radial blobs & background glows */
 body {
-  background-color: #0b0c10;
-  background-image: radial-gradient(ellipse 90% 55% at 50% -15%, rgba(255, 255, 255, 0.045), transparent 65%);
-  letter-spacing: -0.011em;
+  background-color: var(--unslop-bg);
+  background-image: none;
+  color: var(--unslop-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.006em;
 }
 
 body.light-theme {
-  background-color: #e4e7ec;
+  --unslop-bg: #e7e9ed;
+  --unslop-surface: #f2f3f5;
+  --unslop-surface-hover: #f7f8fa;
+  --unslop-surface-sunken: #dfe2e7;
+  --unslop-border: #d0d5dd;
+  --unslop-border-strong: #b8c0cc;
+  --unslop-text: #181c22;
+  --unslop-muted: #4b5563;
+  --unslop-subtle: #6b7280;
+  background-color: var(--unslop-bg);
   background-image: none;
-  color: #1e293b;
+  color: var(--unslop-text);
 }
 
-h1, h2, h3, .section-title, .issue-title, .category-name {
-  letter-spacing: -0.022em;
-}
-
-/* Frosted Glass Header (Apple macOS / iOS vibe) */
-.app-header {
-  background: rgba(18, 20, 26, 0.72);
-  backdrop-filter: saturate(180%) blur(24px);
-  -webkit-backdrop-filter: saturate(180%) blur(24px);
-  border-bottom: 0.5px solid rgba(255, 255, 255, 0.1);
-}
-
+/* 2. Flat, Solid Header — no glass blur bloat */
+.app-header,
 body.light-theme .app-header {
-  background: rgba(235, 238, 243, 0.84);
-  border-bottom: 0.5px solid rgba(15, 23, 42, 0.1);
+  background: var(--unslop-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--unslop-border);
 }
 
-/* Apple-clean Cards */
+/* 3. Flat Logo Tile — no colored glow */
+.brand-logo-icon {
+  background: var(--unslop-accent);
+  box-shadow: none;
+  border-radius: var(--unslop-radius-control);
+}
+
+/* 4. Calm Typography — 500–600 weights, no shouty uppercase tracking */
+h1, h2, h3, .section-title, .issue-title, .category-name {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--unslop-text);
+}
+
+.quick-access-label,
+.section-badge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--unslop-subtle);
+}
+
+.category-count,
+.urgency-pill-count,
+#issuesCountBadge {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 5. Remove Rainbow Top Bars & Colored Shadows on Cards */
 .category-card,
-.issue-card {
-  background: rgba(22, 24, 30, 0.85);
-  border-radius: 18px;
-  border: 0.5px solid rgba(255, 255, 255, 0.09);
-  box-shadow: var(--surface-ring), 0 4px 16px rgba(0, 0, 0, 0.28);
-  transition: transform 0.22s var(--apple-ease), box-shadow 0.22s var(--apple-ease), border-color 0.22s var(--apple-ease);
-}
-
+.issue-card,
 body.light-theme .category-card,
 body.light-theme .issue-card {
-  background: #f3f4f6;
-  border: 0.5px solid rgba(15, 23, 42, 0.09);
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  background: var(--unslop-surface);
+  border: 1px solid var(--unslop-border);
+  border-top: 1px solid var(--unslop-border);
+  border-radius: var(--unslop-radius-card);
+  box-shadow: none;
+  transform: none;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.category-card::before,
+.issue-card::before,
+.category-card::after,
+.issue-card::after {
+  display: none !important;
 }
 
 .category-card:hover,
-.issue-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: var(--surface-ring), 0 12px 32px -6px rgba(0, 0, 0, 0.45);
-}
-
+.issue-card:hover,
 body.light-theme .category-card:hover,
 body.light-theme .issue-card:hover {
-  background: #f8f9fb;
-  border-color: rgba(15, 23, 42, 0.16);
-  box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.12);
+  background: var(--unslop-surface-hover);
+  border-color: var(--unslop-border-strong);
+  box-shadow: none;
+  transform: none;
 }
 
-/* Pill Buttons & Controls */
-.btn {
-  border-radius: 9999px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  transition: transform 0.15s var(--apple-ease), background-color 0.18s ease, box-shadow 0.18s ease, opacity 0.15s ease;
+.category-card.selected,
+body.light-theme .category-card.selected {
+  border-color: var(--unslop-accent);
+}
+
+/* 6. Consistent 10px Control Radius (no pill vs rectangle mismatch) */
+.btn,
+.btn-sm,
+.search-input,
+.form-input,
+.urgency-pill,
+.quick-access-pill,
+.btn-pin-issue,
+.site-link-chip,
+.btn-close-modal {
+  border-radius: var(--unslop-radius-control);
+  box-shadow: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 
 .btn:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: none;
+  opacity: 0.9;
 }
 
-.btn-primary {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 2px 10px rgba(234, 88, 12, 0.3);
+.btn-primary,
+.btn-primary:hover:not(:disabled) {
+  background: var(--unslop-accent);
+  border-color: var(--unslop-accent);
+  color: #ffffff;
+  box-shadow: none;
+  font-weight: 500;
 }
 
 .btn-primary:hover:not(:disabled) {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 16px rgba(234, 88, 12, 0.38);
+  background: var(--unslop-accent-hover);
+  border-color: var(--unslop-accent-hover);
 }
 
-/* Apple Spotlight-style Search Bar */
-.search-input {
-  border-radius: 14px;
-  backdrop-filter: saturate(160%) blur(16px);
-  -webkit-backdrop-filter: saturate(160%) blur(16px);
-  border: 0.5px solid rgba(255, 255, 255, 0.12);
-  transition: box-shadow 0.2s var(--apple-ease), border-color 0.2s var(--apple-ease), background-color 0.2s ease;
+.btn-secondary,
+body.light-theme .btn-secondary {
+  background: var(--unslop-surface-hover);
+  border: 1px solid var(--unslop-border);
+  color: var(--unslop-text);
 }
 
+.btn-secondary:hover:not(:disabled),
+body.light-theme .btn-secondary:hover:not(:disabled) {
+  border-color: var(--unslop-border-strong);
+}
+
+/* 7. Calm Search Bar — no neon focus halo */
+.search-input,
 body.light-theme .search-input {
-  background: #eef0f4;
-  border: 0.5px solid rgba(15, 23, 42, 0.12);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  background: var(--unslop-surface);
+  border: 1px solid var(--unslop-border);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: var(--unslop-text);
+  box-shadow: none;
 }
 
-.search-input:focus {
-  border-color: rgba(56, 189, 248, 0.55);
-  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.16), 0 8px 28px rgba(0, 0, 0, 0.22);
+.search-input:focus,
+body.light-theme .search-input:focus {
+  border-color: var(--unslop-accent);
+  box-shadow: 0 0 0 2px rgba(224, 90, 25, 0.22);
 }
 
-/* Soft Pill Filters */
-.urgency-pill {
-  border-radius: 9999px;
+/* 8. Quiet Urgency & Quick-Access Pills */
+.urgency-pill,
+.quick-access-pill,
+body.light-theme .urgency-pill,
+body.light-theme .quick-access-pill {
+  background: var(--unslop-surface);
+  border: 1px solid var(--unslop-border);
+  color: var(--unslop-muted);
   font-weight: 500;
-  letter-spacing: -0.008em;
-  border: 0.5px solid rgba(255, 255, 255, 0.1);
 }
 
-body.light-theme .urgency-pill {
-  background: #eef0f4;
-  border: 0.5px solid rgba(15, 23, 42, 0.1);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+.urgency-pill:hover,
+.quick-access-pill:hover,
+body.light-theme .urgency-pill:hover,
+body.light-theme .quick-access-pill:hover {
+  background: var(--unslop-surface-hover);
+  border-color: var(--unslop-border-strong);
+  color: var(--unslop-text);
+  transform: none;
 }
 
-/* Frosted Modals & Login Sheet */
+.urgency-pill.active,
+body.light-theme .urgency-pill.active {
+  background: var(--unslop-text);
+  border-color: var(--unslop-text);
+  color: var(--unslop-bg);
+}
+
+.quick-access-pill.is-pinned,
+body.light-theme .quick-access-pill.is-pinned {
+  color: var(--unslop-text);
+  border-color: var(--unslop-border-strong);
+  background: var(--unslop-surface);
+}
+
+.qa-icon {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+/* 9. Clean Modals, Login Gate & Useful Links Tiles */
 .modal,
-.login-gate-card {
-  border-radius: 22px;
-  backdrop-filter: saturate(180%) blur(28px);
-  -webkit-backdrop-filter: saturate(180%) blur(28px);
-  border: 0.5px solid rgba(255, 255, 255, 0.14);
-  box-shadow: var(--surface-ring), 0 32px 72px -12px rgba(0, 0, 0, 0.65);
-}
-
+.login-gate-card,
+#usefulLinksModal .modal,
 body.light-theme .modal,
 body.light-theme .login-gate-card {
-  background: rgba(242, 244, 247, 0.96);
-  border: 0.5px solid rgba(15, 23, 42, 0.1);
-  box-shadow: 0 28px 64px -12px rgba(15, 23, 42, 0.2);
+  background: var(--unslop-surface);
+  border: 1px solid var(--unslop-border);
+  border-radius: var(--unslop-radius-modal);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.useful-link-tile,
+body.light-theme .useful-link-tile {
+  background: var(--unslop-surface-sunken);
+  border: 1px solid var(--unslop-border);
+  border-radius: var(--unslop-radius-card);
+  box-shadow: none;
+}
+
+.useful-link-tile:hover,
+body.light-theme .useful-link-tile:hover {
+  background: var(--unslop-surface-hover);
+  border-color: var(--unslop-border-strong);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Stop looping dot pulse */
+.status-dot {
+  animation: none !important;
 }
 
 .btn:focus-visible,
@@ -4377,6 +4496,71 @@ body.light-theme .site-link-chip {
 body.light-theme .site-link-chip:hover {
   background: rgba(2, 132, 199, 0.15);
   border-color: rgba(2, 132, 199, 0.45);
+}
+
+/* Final Unslop overrides (cascade after component blocks) */
+.quick-access-pill,
+.btn-pin-issue,
+.btn-close-modal,
+.site-link-chip {
+  border-radius: var(--unslop-radius-control);
+}
+
+.quick-access-pill,
+.btn-pin-issue,
+body.light-theme .quick-access-pill,
+body.light-theme .btn-pin-issue {
+  background: var(--unslop-surface);
+  border: 1px solid var(--unslop-border);
+  color: var(--unslop-muted);
+}
+
+.quick-access-pill:hover,
+.btn-pin-issue:hover,
+body.light-theme .quick-access-pill:hover,
+body.light-theme .btn-pin-issue:hover {
+  background: var(--unslop-surface-hover);
+  border-color: var(--unslop-border-strong);
+  color: var(--unslop-text);
+  transform: none;
+}
+
+.quick-access-pill.is-pinned,
+.btn-pin-issue.pinned,
+body.light-theme .quick-access-pill.is-pinned,
+body.light-theme .btn-pin-issue.pinned {
+  background: var(--unslop-surface);
+  border-color: var(--unslop-border-strong);
+  color: var(--unslop-text);
+}
+
+.useful-link-tile,
+body.light-theme .useful-link-tile {
+  background: var(--unslop-surface-sunken);
+  border: 1px solid var(--unslop-border);
+  border-radius: var(--unslop-radius-card);
+  box-shadow: none;
+}
+
+.useful-link-tile:hover,
+body.light-theme .useful-link-tile:hover {
+  background: var(--unslop-surface-hover);
+  border-color: var(--unslop-border-strong);
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-close-modal,
+body.light-theme .btn-close-modal {
+  background: var(--unslop-surface-hover);
+  border: 1px solid var(--unslop-border);
+  color: var(--unslop-muted);
+}
+
+.btn-close-modal:hover,
+body.light-theme .btn-close-modal:hover {
+  border-color: var(--unslop-border-strong);
+  color: var(--unslop-text);
 }
 
 
