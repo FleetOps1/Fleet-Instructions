@@ -332,9 +332,9 @@ h1, h2, h3, .section-title, .issue-title, .category-name {
   flex-shrink: 0;
 }
 .btn-theme-toggle:hover {
-  background: #22304d;
-  border-color: rgba(255, 255, 255, 0.2);
-  transform: rotate(20deg) scale(1.06);
+  background: var(--unslop-surface-hover);
+  border-color: var(--unslop-border-strong);
+  transform: none;
 }
 
 /* Trash / Recycle Bin Header Button */
@@ -4561,6 +4561,27 @@ body.light-theme .btn-close-modal {
 body.light-theme .btn-close-modal:hover {
   border-color: var(--unslop-border-strong);
   color: var(--unslop-text);
+}
+
+/* Prevent any rotation/scale/shift when switching theme */
+.btn-theme-toggle,
+.btn-theme-toggle:hover,
+body.light-theme .btn-theme-toggle,
+body.light-theme .btn-theme-toggle:hover {
+  transform: none !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease !important;
+}
+
+body,
+.app-header,
+.category-card,
+.issue-card,
+.modal,
+.search-input,
+.btn,
+.urgency-pill,
+.quick-access-pill {
+  transition: none !important;
 }
 
 
