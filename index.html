@@ -817,12 +817,39 @@
     </div>
   </div>
 
+  <!-- Modal: Push Note / Authorization (Before pushing to GitHub) -->
+  <div id="pushNoteModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 460px;">
+      <div class="modal-header">
+        <div class="modal-title" style="display: flex; align-items: center; gap: 8px;">
+          <span>Push to GitHub</span>
+        </div>
+        <button type="button" class="btn-close-modal" onclick="resolvePushNoteModal('cancel')" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="pushNoteInput">What was added or changed?</label>
+          <textarea id="pushNoteInput" class="form-input" rows="3" placeholder="e.g., Added DVIR template link and updated Coolant leak steps..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="resolvePushNoteModal('skip')">Skip Question</button>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="resolvePushNoteModal('cancel')">Cancel</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="resolvePushNoteModal('push')">Push</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="toast-container"></div>
 
   <!-- Scripts -->
   <script src="js/icons.js?v=22.0"></script>
   <script src="js/seed_data.js?v=26.0"></script>
-  <script src="js/app.js?v=32.0"></script>
+  <script src="js/app.js?v=33.0"></script>
 </body>
 </html>

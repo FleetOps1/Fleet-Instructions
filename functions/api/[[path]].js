@@ -370,13 +370,15 @@ export async function onRequest(context) {
       const bodyText = await request.text();
       JSON.parse(bodyText);
 
+      const customNote = (request.headers.get('X-Commit-Message') || '').trim();
       const seedContent = `// Seed Database for Offline / Standalone Fallback\r\nconst INITIAL_DATABASE = ${bodyText};\r\n`;
       const timestamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      const commitMessage = customNote ? `FleetOps: ${customNote}` : `FleetOps web update: ${timestamp} UTC`;
       const commitSha = await commitFilesToGitHub(
         repo,
         branch,
         env.GITHUB_TOKEN,
-        `FleetOps web update: ${timestamp} UTC`,
+        commitMessage,
         [
           { path: 'data/fleet_database.json', content: bodyText, encoding: 'utf-8' },
           { path: 'js/seed_data.js', content: seedContent, encoding: 'utf-8' }

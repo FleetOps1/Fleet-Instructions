@@ -1012,9 +1012,13 @@ async function persistDatabase(silent = false) {
     }
 
     try {
+      const dbHeaders = getSyncHeaders({ 'Content-Type': 'application/json' });
+      if (window._pendingCommitMessage) {
+        dbHeaders['X-Commit-Message'] = window._pendingCommitMessage;
+      }
       const res = await fetch('/api/database', {
         method: 'POST',
-        headers: getSyncHeaders({ 'Content-Type': 'application/json' }),
+        headers: dbHeaders,
         body: JSON.stringify(AppState.db, null, 2)
       });
       if (res.status === 401 && AppState.serverType === 'cloudflare') {
@@ -3304,6 +3308,42 @@ function exportDatabaseJSON() {
 }
 
 // 1-Click Push to GitHub from Web Dashboard
+let _pushNoteResolver = null;
+
+function promptPushNote() {
+  return new Promise((resolve) => {
+    const modal = document.getElementById('pushNoteModal');
+    const input = document.getElementById('pushNoteInput');
+    if (!modal || !input) {
+      resolve({ action: 'skip', message: '' });
+      return;
+    }
+    _pushNoteResolver = resolve;
+    input.value = '';
+    modal.classList.add('active');
+    setTimeout(() => input.focus(), 60);
+    input.onkeydown = (ev) => {
+      if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) {
+        ev.preventDefault();
+        resolvePushNoteModal('push');
+      } else if (ev.key === 'Escape') {
+        ev.preventDefault();
+        resolvePushNoteModal('cancel');
+      }
+    };
+  });
+}
+
+function resolvePushNoteModal(action) {
+  const modal = document.getElementById('pushNoteModal');
+  const input = document.getElementById('pushNoteInput');
+  const message = (input ? input.value : '').trim();
+  if (modal) modal.classList.remove('active');
+  const resolver = _pushNoteResolver;
+  _pushNoteResolver = null;
+  if (resolver) resolver({ action, message });
+}
+
 async function triggerWebGitPush() {
   const btn = document.getElementById('btnGitPush');
   const originalHtml = btn ? btn.innerHTML : '';
@@ -3342,6 +3382,13 @@ async function triggerWebGitPush() {
     }
   }
 
+  // Ask what was added/changed before pushing (Cancel / Skip Question / Push)
+  const noteDecision = await promptPushNote();
+  if (noteDecision.action === 'cancel') {
+    return;
+  }
+  const commitMessage = noteDecision.action === 'push' ? noteDecision.message : '';
+
   try {
     if (btn) {
       btn.disabled = true;
@@ -3350,11 +3397,16 @@ async function triggerWebGitPush() {
     showToast('Pushing latest edits and photos to GitHub...', 'info');
 
     // First ensure database and offline cache are cleanly persisted to disk silently
+    if (commitMessage) {
+      window._pendingCommitMessage = commitMessage;
+    }
     await persistDatabase(true);
+    window._pendingCommitMessage = '';
 
     const res = await fetch('/api/git-push', {
       method: 'POST',
-      headers: getSyncHeaders()
+      headers: getSyncHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ message: commitMessage })
     });
     if (res.ok) {
       const data = await res.json();

@@ -137,9 +137,19 @@ while ($listener.IsListening) {
                 }
             }
             
+            $customNote = ""
+            try {
+                $reader = New-Object System.IO.StreamReader($request.InputStream, [System.Text.Encoding]::UTF8)
+                $pushBody = $reader.ReadToEnd()
+                if ($pushBody) {
+                    $parsedBody = $pushBody | ConvertFrom-Json
+                    if ($parsedBody.message) { $customNote = ($parsedBody.message).ToString().Trim() }
+                }
+            } catch {}
+
             try {
                 git add .
-                $commitMsg = "FleetOps update: " + (Get-Date -Format "yyyy-MM-dd HH:mm")
+                $commitMsg = if ($customNote) { "FleetOps: $customNote" } else { "FleetOps update: " + (Get-Date -Format "yyyy-MM-dd HH:mm") }
                 git commit -m $commitMsg 2>&1 | Out-Null
             } catch {}
             
