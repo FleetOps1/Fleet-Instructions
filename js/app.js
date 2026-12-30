@@ -4042,10 +4042,13 @@ function renderRichTextWithMedia(text, highlightQuery = '') {
       }
 
       const ytSvg = `<svg viewBox="0 0 24 24" width="14" height="14" fill="#ef4444" style="vertical-align: -2px; margin-right: 4px; display: inline-block; flex-shrink: 0;"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`;
-      const genericSvg = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -2px; margin-right: 4px; display: inline-block; flex-shrink: 0;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
-      const icon = isYt ? ytSvg : genericSvg;
-
-      lineHtml += `<a href="${encodeURI(cleanUrl)}" target="_blank" rel="noopener noreferrer" class="rich-text-link">${icon}${escapeHtml(cleanUrl)}</a>${escapeHtml(trailing)}`;
+      if (isYt) {
+        lineHtml += `<a href="${encodeURI(cleanUrl)}" target="_blank" rel="noopener noreferrer" class="rich-text-link">${ytSvg}${escapeHtml(cleanUrl)}</a>${escapeHtml(trailing)}`;
+      } else {
+        const domain = getDomainFromUrl(cleanUrl);
+        const faviconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=32`;
+        lineHtml += `<a href="${encodeURI(cleanUrl)}" target="_blank" rel="noopener noreferrer" class="site-link-chip" title="${escapeHtml(cleanUrl)}"><img src="${faviconUrl}" alt="" class="site-link-chip-icon" onerror="this.style.display='none';" /><span>${escapeHtml(domain)}</span><span class="site-link-chip-arrow">↗</span></a>${escapeHtml(trailing)}`;
+      }
 
       lastIdx = matchIndex + fullMatch.length;
     }
