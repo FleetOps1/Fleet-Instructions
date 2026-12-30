@@ -1266,6 +1266,10 @@ function renderCategoryCards() {
 
 // Select category filter
 function selectCategory(catId) {
+  if (catId === 'useful_links') {
+    openUsefulLinksModal();
+    return;
+  }
   if (AppState.selectedCategory === catId) {
     AppState.selectedCategory = 'all'; // toggle off
   } else {
@@ -1279,6 +1283,122 @@ function selectCategory(catId) {
   if (issuesSection) {
     issuesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+}
+
+// ========================================================
+// Useful Websites & Links Big Popup Modal
+// ========================================================
+function getUsefulLinks() {
+  if (!AppState.db.usefulLinks || !Array.isArray(AppState.db.usefulLinks)) {
+    AppState.db.usefulLinks = [];
+  }
+  return AppState.db.usefulLinks;
+}
+
+function getDomainFromUrl(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch (e) {
+    return url;
+  }
+}
+
+function openUsefulLinksModal() {
+  renderUsefulLinksGrid();
+  toggleAddWebsiteForm(false);
+  openModal('usefulLinksModal');
+}
+
+function toggleAddWebsiteForm(forceShow) {
+  const form = document.getElementById('addWebsiteForm');
+  if (!form) return;
+  const shouldShow = typeof forceShow === 'boolean' ? forceShow : form.style.display === 'none';
+  form.style.display = shouldShow ? 'block' : 'none';
+  if (shouldShow) {
+    const titleEl = document.getElementById('newSiteTitle');
+    if (titleEl) setTimeout(() => titleEl.focus(), 40);
+  }
+}
+
+function renderUsefulLinksGrid() {
+  const grid = document.getElementById('usefulLinksGrid');
+  if (!grid) return;
+  const links = getUsefulLinks();
+
+  if (links.length === 0) {
+    grid.innerHTML = `
+      <div style="grid-column: 1 / -1; text-align: center; padding: 36px 20px; color: var(--text-muted); border: 1px dashed var(--border-color); border-radius: 14px;">
+        No websites added yet. Click <strong>+ Add Website</strong> above to save your first link.
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = links.map(item => {
+    const domain = getDomainFromUrl(item.url);
+    const faviconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`;
+    return `
+      <a class="useful-link-tile" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+        <button type="button" class="useful-link-delete" onclick="event.preventDefault(); event.stopPropagation(); deleteUsefulWebsite('${item.id}')" title="Remove website">&times;</button>
+        <div class="useful-link-tile-top">
+          <div class="useful-link-icon">
+            <img src="${faviconUrl}" alt="" onerror="this.style.display='none'; this.parentElement.textContent='🌐';" />
+          </div>
+          <div style="min-width: 0;">
+            <div class="useful-link-title">${escapeHtml(item.title)}</div>
+            <div class="useful-link-domain">${escapeHtml(domain)}</div>
+          </div>
+        </div>
+        <div class="useful-link-desc">${escapeHtml(item.description || '')}</div>
+        <div class="useful-link-open-row">
+          <span>Open Website</span>
+          <span>↗</span>
+        </div>
+      </a>
+    `;
+  }).join('');
+}
+
+async function addUsefulWebsite(event) {
+  if (event) event.preventDefault();
+  const titleEl = document.getElementById('newSiteTitle');
+  const urlEl = document.getElementById('newSiteUrl');
+  const descEl = document.getElementById('newSiteDesc');
+  if (!titleEl || !urlEl || !descEl) return;
+
+  const title = titleEl.value.trim();
+  let url = urlEl.value.trim();
+  const description = descEl.value.trim();
+  if (!title || !url) return;
+  if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+
+  const links = getUsefulLinks();
+  links.unshift({
+    id: 'link-' + Date.now(),
+    title,
+    url,
+    description
+  });
+
+  titleEl.value = '';
+  urlEl.value = '';
+  descEl.value = '';
+  toggleAddWebsiteForm(false);
+  renderUsefulLinksGrid();
+  renderCategoryCards();
+  await persistDatabase();
+  showToast(`Added "${title}" to Useful Websites!`, 'success');
+}
+
+async function deleteUsefulWebsite(linkId) {
+  const links = getUsefulLinks();
+  const idx = links.findIndex(l => l.id === linkId);
+  if (idx === -1) return;
+  links.splice(idx, 1);
+  renderUsefulLinksGrid();
+  renderCategoryCards();
+  await persistDatabase();
+  showToast('Website removed', 'info');
 }
 
 function escapeRegex(s) {

@@ -100,6 +100,26 @@ const INITIAL_DATABASE = {
       "description": "PDF scanners, merge/compress tools, fleet portals & useful dispatch websites"
     }
   ],
+  "usefulLinks": [
+    {
+      "id": "link-ilovepdf",
+      "title": "iLovePDF",
+      "url": "https://www.ilovepdf.com/",
+      "description": "Merge, split, compress, and convert PDF documents"
+    },
+    {
+      "id": "link-smallpdf",
+      "title": "Smallpdf",
+      "url": "https://smallpdf.com/",
+      "description": "Scan, convert, compress, and e-sign PDFs online"
+    },
+    {
+      "id": "link-camscanner",
+      "title": "CamScanner",
+      "url": "https://www.camscanner.com/",
+      "description": "Scan receipts, BOLs, and paper documents to PDF"
+    }
+  ],
   "issues": [
     {
       "id": "links-pdf-tools",
