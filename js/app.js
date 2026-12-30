@@ -3611,14 +3611,7 @@ function setupEventListeners() {
     }
   });
 
-  document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-    backdrop.addEventListener('click', (e) => {
-      if (e.target === backdrop) {
-        resetCustomizeMode();
-        backdrop.classList.remove('active');
-      }
-    });
-  });
+  // Modals stay open when clicking outside (use Close / Cancel / X buttons instead)
 
   // Close emoji pack menus when clicking outside
   document.addEventListener('click', (e) => {
