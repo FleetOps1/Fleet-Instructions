@@ -1474,6 +1474,7 @@ function renderIssuesList() {
   if (catSection) {
     catSection.style.display = isSearching ? 'none' : '';
   }
+  if (typeof renderQuickAccessBar === 'function') renderQuickAccessBar();
 
   // Category filter
   if (AppState.selectedCategory !== 'all') {
@@ -1673,12 +1674,124 @@ function resetFilters() {
   renderIssuesList();
 }
 
+// ========================================================
+// Quick-Access Bar (Pinned & Recently Viewed Guides)
+// ========================================================
+const PINNED_STORAGE_KEY = 'fleetops_pinned_issues_v1';
+const RECENT_STORAGE_KEY = 'fleetops_recent_issues_v1';
+const DEFAULT_PINNED_IDS = [
+  'sop-pre-trip-inspection',
+  'sop-ryder-swap',
+  'issue-1794507888582', // Coolant leak
+  'issue-1797955519701', // DVIR
+  'issue-1794148523580', // Freightliner Oil
+  'links-pdf-tools'      // Useful Websites & PDF Tools
+];
+
+function getPinnedIds() {
+  try {
+    const raw = localStorage.getItem(PINNED_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch (e) {}
+  return DEFAULT_PINNED_IDS.slice();
+}
+
+function savePinnedIds(ids) {
+  try {
+    localStorage.setItem(PINNED_STORAGE_KEY, JSON.stringify(ids.slice(0, 8)));
+  } catch (e) {}
+}
+
+function getRecentIds() {
+  try {
+    const raw = localStorage.getItem(RECENT_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch (e) {}
+  return [];
+}
+
+function recordRecentIssue(issueId) {
+  if (!issueId) return;
+  try {
+    const next = [issueId, ...getRecentIds().filter(id => id !== issueId)].slice(0, 6);
+    localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(next));
+  } catch (e) {}
+}
+
+function togglePinIssue(issueId, event) {
+  if (event) event.stopPropagation();
+  const current = getPinnedIds();
+  const isPinned = current.includes(issueId);
+  const next = isPinned ? current.filter(id => id !== issueId) : [issueId, ...current];
+  savePinnedIds(next);
+  renderQuickAccessBar();
+  const btn = document.getElementById('detailPinBtn');
+  if (btn) {
+    btn.classList.toggle('pinned', !isPinned);
+    btn.innerHTML = !isPinned ? '📌 Pinned' : '📌 Pin';
+  }
+  showToast(!isPinned ? 'Pinned to Quick Access bar!' : 'Removed from Quick Access bar', 'info');
+}
+
+function renderQuickAccessBar() {
+  const bar = document.getElementById('quickAccessBar');
+  if (!bar) return;
+  const issues = (AppState.db && Array.isArray(AppState.db.issues)) ? AppState.db.issues : [];
+  if (issues.length === 0) {
+    bar.innerHTML = '';
+    return;
+  }
+
+  const pinnedIds = getPinnedIds();
+  const recentIds = getRecentIds();
+  const combined = [];
+
+  for (const id of pinnedIds) {
+    const found = issues.find(i => i.id === id);
+    if (found && !combined.some(x => x.id === found.id)) {
+      combined.push({ id: found.id, title: found.title, pinned: true });
+    }
+  }
+  for (const id of recentIds) {
+    if (combined.length >= 6) break;
+    const found = issues.find(i => i.id === id);
+    if (found && !combined.some(x => x.id === found.id)) {
+      combined.push({ id: found.id, title: found.title, pinned: false });
+    }
+  }
+
+  const items = combined.slice(0, 6);
+  if (items.length === 0) {
+    bar.innerHTML = '';
+    return;
+  }
+
+  bar.innerHTML = `
+    <span class="quick-access-label">Quick Access</span>
+    ${items.map(item => `
+      <button type="button" class="quick-access-pill ${item.pinned ? 'is-pinned' : ''}" onclick="openIssueDetail('${item.id}')" title="${escapeHtml(item.title)}">
+        <span>${item.pinned ? '📌' : '🕘'}</span>
+        <span>${escapeHtml(item.title)}</span>
+      </button>
+    `).join('')}
+  `;
+}
+
 // Open Issue Detail Modal
 function openIssueDetail(issueId) {
   const issue = AppState.db.issues.find(i => i.id === issueId);
   if (!issue) return;
 
   AppState.currentIssue = issue;
+  recordRecentIssue(issueId);
+  renderQuickAccessBar();
+  const isPinned = getPinnedIds().includes(issueId);
 
   const modal = document.getElementById('detailModal');
   const modalContent = document.getElementById('detailModalContent');
@@ -1717,6 +1830,9 @@ function openIssueDetail(issueId) {
       <span style="font-size: 0.85rem; color: #94a3b8; font-weight: 600;">
         Category: <strong style="color: var(--freightliner-${category.color || 'blue'});">${escapeHtml(category.name)}</strong>
       </span>
+      <button type="button" id="detailPinBtn" class="btn-pin-issue ${isPinned ? 'pinned' : ''}" onclick="togglePinIssue('${issue.id}', event)" title="Pin or unpin this guide in the Quick Access bar">
+        ${isPinned ? '📌 Pinned' : '📌 Pin'}
+      </button>
     </div>
 
     <div>

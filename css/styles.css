@@ -4007,6 +4007,122 @@ body.light-theme .login-gate-card {
   outline-offset: 2px;
 }
 
+/* ========================================================
+   Quick-Access Bar (Pinned & Recently Viewed Guides)
+   ======================================================== */
+.quick-access-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0 2px;
+}
+
+.quick-access-bar:empty {
+  display: none;
+}
+
+.quick-access-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  margin-right: 4px;
+  user-select: none;
+}
+
+.quick-access-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.055);
+  border: 0.5px solid rgba(255, 255, 255, 0.11);
+  cursor: pointer;
+  transition: transform 0.14s var(--apple-ease), background-color 0.16s ease, border-color 0.16s ease;
+  max-width: 240px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.quick-access-pill:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(56, 189, 248, 0.42);
+  transform: translateY(-1px);
+}
+
+.quick-access-pill.is-pinned {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.09);
+}
+
+.quick-access-pill.is-pinned:hover {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+body.light-theme .quick-access-pill {
+  background: #eef0f4;
+  border: 0.5px solid rgba(15, 23, 42, 0.1);
+  color: #1e293b;
+}
+
+body.light-theme .quick-access-pill:hover {
+  background: #f8f9fb;
+  border-color: rgba(2, 132, 199, 0.4);
+}
+
+body.light-theme .quick-access-pill.is-pinned {
+  background: rgba(245, 158, 11, 0.11);
+  border-color: rgba(217, 119, 6, 0.35);
+}
+
+.btn-pin-issue {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.06);
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-pin-issue:hover {
+  color: var(--text-main);
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+.btn-pin-issue.pinned {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
+}
+
+body.light-theme .btn-pin-issue {
+  background: #eef0f4;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #475569;
+}
+
+body.light-theme .btn-pin-issue.pinned {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(217, 119, 6, 0.4);
+  color: #b45309;
+}
+
 
 
 

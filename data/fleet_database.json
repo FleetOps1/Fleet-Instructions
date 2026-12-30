@@ -90,9 +90,32 @@
       "icon": "clipboard",
       "color": "emerald",
       "description": "Roadside breakdown rules, towing safety protocols, emergency dispatch"
+    },
+    {
+      "id": "useful_links",
+      "name": "Useful Websites & Links",
+      "icon": "clipboard",
+      "color": "blue",
+      "description": "PDF scanners, merge/compress tools, fleet portals & useful dispatch websites"
     }
   ],
   "issues": [
+    {
+      "id": "links-pdf-tools",
+      "categoryId": "useful_links",
+      "title": "PDF Scan, Merge & Edit Tools",
+      "shopUrgency": "routine_sop",
+      "dashCodes": "",
+      "symptoms": [],
+      "driverSteps": [
+        "iLovePDF (Merge, Split, Compress PDF): https://www.ilovepdf.com/",
+        "Smallpdf (Scan, Convert, Sign PDF): https://smallpdf.com/",
+        "CamScanner Web (Scan Documents to PDF): https://www.camscanner.com/"
+      ],
+      "images": [],
+      "notes": "Add any other useful fleet websites here using Edit Issue or + Add Issue.",
+      "updatedAt": "2026-12-30T16:30:00.000Z"
+    },
     {
       "id": "issue-1798572606548",
       "categoryId": "trailer",
