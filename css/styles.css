@@ -4563,6 +4563,38 @@ body.light-theme .btn-close-modal:hover {
   color: var(--unslop-text);
 }
 
+/* YouTube Video Title Banner (shown above the link in a border) */
+.yt-title-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  margin: 6px 0 6px 0;
+  padding: 6px 12px;
+  border-radius: var(--unslop-radius-control, 10px);
+  border: 1px solid var(--unslop-border-strong, #383e47);
+  background: var(--unslop-surface-sunken, #0d0f11);
+  color: var(--unslop-text, #f1f3f5);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.yt-title-banner::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef4444;
+  flex-shrink: 0;
+}
+
+body.light-theme .yt-title-banner {
+  background: #e9ecf1;
+  border-color: #cbd5e1;
+  color: #181c22;
+}
+
 /* Prevent any rotation/scale/shift when hovering or switching theme */
 .btn-theme-toggle,
 .btn-theme-toggle:hover,
