@@ -138,27 +138,28 @@
 
     <!-- Search Hero -->
     <section class="hero-search-box">
-      <div class="search-input-wrap">
+      <form class="search-input-wrap" role="search" autocomplete="off" onsubmit="event.preventDefault();">
         <div class="search-icon">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </div>
         <input 
           type="search" 
           id="searchInput" 
-          name="fleetops_search"
+          name="q_filter_issues"
           class="search-input" 
           placeholder="Search by fault name, code (SPN 111, DEF, DPF), component, or symptom..." 
-          autocomplete="off"
+          autocomplete="new-password"
           data-lpignore="true"
+          data-1p-ignore="true"
           data-form-type="other"
           aria-label="Search fleet issues"
           readonly
           onfocus="this.removeAttribute('readonly');"
         />
-        <button id="searchClearBtn" class="search-clear-btn" title="Clear search" aria-label="Clear search">
+        <button type="button" id="searchClearBtn" class="search-clear-btn" title="Clear search" aria-label="Clear search">
           <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
-      </div>
+      </form>
       <div id="quickAccessBar" class="quick-access-bar" aria-label="Pinned and recently viewed guides"></div>
     </section>
 
@@ -822,6 +823,6 @@
   <!-- Scripts -->
   <script src="js/icons.js?v=22.0"></script>
   <script src="js/seed_data.js?v=26.0"></script>
-  <script src="js/app.js?v=29.0"></script>
+  <script src="js/app.js?v=32.0"></script>
 </body>
 </html>

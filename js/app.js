@@ -61,6 +61,8 @@ function ensureSyncPassword(forcePrompt = false) {
       resolve(entered || null);
       return;
     }
+    input.disabled = false;
+    input.type = 'password';
     input.value = '';
     if (errEl) {
       errEl.style.display = 'none';
@@ -128,6 +130,12 @@ async function submitSyncPasswordModal() {
 
 function cancelSyncPasswordModal() {
   const modal = document.getElementById('syncPasswordModal');
+  const input = document.getElementById('syncPasswordInput');
+  if (input) {
+    input.value = '';
+    input.type = 'text';
+    input.disabled = true;
+  }
   if (modal) modal.classList.remove('active');
   const resolver = _syncPwdResolver;
   _syncPwdResolver = null;
@@ -458,7 +466,12 @@ function showAppLoginGate() {
     errEl.style.display = 'none';
     errEl.textContent = '';
   }
-  if (pwdEl) pwdEl.value = '';
+  if (userEl) userEl.disabled = false;
+  if (pwdEl) {
+    pwdEl.disabled = false;
+    pwdEl.type = 'password';
+    pwdEl.value = '';
+  }
   if (gate) {
     gate.style.display = 'flex';
     setTimeout(() => {
@@ -470,6 +483,24 @@ function showAppLoginGate() {
 
 function hideAppLoginGate() {
   const gate = document.getElementById('appLoginGate');
+  const userEl = document.getElementById('loginUsernameInput');
+  const pwdEl = document.getElementById('loginPasswordInput');
+  // Disable & clear hidden login inputs so Chrome never attaches password autofill to the search bar
+  if (userEl) {
+    userEl.value = '';
+    userEl.disabled = true;
+  }
+  if (pwdEl) {
+    pwdEl.value = '';
+    pwdEl.type = 'text';
+    pwdEl.disabled = true;
+  }
+  const input = document.getElementById('syncPasswordInput');
+  if (input) {
+    input.value = '';
+    input.type = 'text';
+    input.disabled = true;
+  }
   if (gate) gate.style.display = 'none';
 }
 
