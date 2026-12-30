@@ -3857,33 +3857,143 @@ body.light-theme .login-gate-error {
 }
 
 /* ========================================================
-   UI/UX Refinement Layer (daisyUI + High-Taste Minimal Polish)
-   Crisp hairline surfaces, clear focus rings, restrained elevation,
-   and balanced typography without breaking existing layout/themes.
+   Apple Design System (HIG-Inspired Clean Layer)
+   System typography, frosted glass translucency, generous
+   squircle-feel radii, calm neutral palette, hairline borders.
    ======================================================== */
 :root {
-  --surface-ring: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
-  --surface-ring-light: inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  --surface-ring: inset 0 0.5px 0 0 rgba(255, 255, 255, 0.12);
+  --surface-ring-light: inset 0 0.5px 0 0 rgba(255, 255, 255, 0.95);
+  --apple-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
+body {
+  background-color: #0b0c10;
+  background-image: radial-gradient(ellipse 90% 55% at 50% -15%, rgba(255, 255, 255, 0.045), transparent 65%);
+  letter-spacing: -0.011em;
+}
+
+body.light-theme {
+  background-color: #f5f5f7;
+  background-image: none;
+}
+
+h1, h2, h3, .section-title, .issue-title, .category-name {
+  letter-spacing: -0.022em;
+}
+
+/* Frosted Glass Header (Apple macOS / iOS vibe) */
 .app-header {
-  background: rgba(9, 13, 22, 0.78);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(18, 20, 26, 0.72);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.1);
 }
 
 body.light-theme .app-header {
-  background: rgba(255, 255, 255, 0.88);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.76);
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
 }
 
-/* daisyUI-inspired crisp button polish */
+/* Apple-clean Cards */
+.category-card,
+.issue-card {
+  background: rgba(22, 24, 30, 0.85);
+  border-radius: 18px;
+  border: 0.5px solid rgba(255, 255, 255, 0.09);
+  box-shadow: var(--surface-ring), 0 4px 16px rgba(0, 0, 0, 0.28);
+  transition: transform 0.22s var(--apple-ease), box-shadow 0.22s var(--apple-ease), border-color 0.22s var(--apple-ease);
+}
+
+body.light-theme .category-card,
+body.light-theme .issue-card {
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.045), 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.category-card:hover,
+.issue-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: var(--surface-ring), 0 12px 32px -6px rgba(0, 0, 0, 0.45);
+}
+
+body.light-theme .category-card:hover,
+body.light-theme .issue-card:hover {
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.1);
+}
+
+/* Pill Buttons & Controls */
 .btn {
-  letter-spacing: -0.005em;
-  box-shadow: var(--surface-ring), 0 1px 2px rgba(0, 0, 0, 0.16);
+  border-radius: 9999px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: transform 0.15s var(--apple-ease), background-color 0.18s ease, box-shadow 0.18s ease, opacity 0.15s ease;
 }
 
 .btn:active:not(:disabled) {
-  transform: scale(0.98);
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 2px 10px rgba(234, 88, 12, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 16px rgba(234, 88, 12, 0.38);
+}
+
+/* Apple Spotlight-style Search Bar */
+.search-input {
+  border-radius: 14px;
+  backdrop-filter: saturate(160%) blur(16px);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  transition: box-shadow 0.2s var(--apple-ease), border-color 0.2s var(--apple-ease), background-color 0.2s ease;
+}
+
+body.light-theme .search-input {
+  background: rgba(255, 255, 255, 0.92);
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.search-input:focus {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.16), 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+
+/* Soft Pill Filters */
+.urgency-pill {
+  border-radius: 9999px;
+  font-weight: 500;
+  letter-spacing: -0.008em;
+  border: 0.5px solid rgba(255, 255, 255, 0.1);
+}
+
+body.light-theme .urgency-pill {
+  border: 0.5px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+/* Frosted Modals & Login Sheet */
+.modal,
+.login-gate-card {
+  border-radius: 22px;
+  backdrop-filter: saturate(180%) blur(28px);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--surface-ring), 0 32px 72px -12px rgba(0, 0, 0, 0.65);
+}
+
+body.light-theme .modal,
+body.light-theme .login-gate-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.16);
 }
 
 .btn:focus-visible,
@@ -3892,73 +4002,6 @@ body.light-theme .app-header {
 .urgency-pill:focus-visible {
   outline: 2px solid var(--border-focus);
   outline-offset: 2px;
-}
-
-.btn-primary {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 8px rgba(234, 88, 12, 0.28);
-}
-
-.btn-primary:hover:not(:disabled) {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 14px rgba(234, 88, 12, 0.36);
-}
-
-/* Clean card elevation & hairline highlight */
-.category-card,
-.issue-card {
-  box-shadow: var(--surface-ring), 0 2px 8px rgba(0, 0, 0, 0.22);
-  border-color: rgba(255, 255, 255, 0.075);
-}
-
-body.light-theme .category-card,
-body.light-theme .issue-card {
-  box-shadow: var(--surface-ring-light), 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
-  border-color: rgba(15, 23, 42, 0.08);
-}
-
-.category-card:hover,
-.issue-card:hover {
-  border-color: rgba(56, 189, 248, 0.32);
-  box-shadow: var(--surface-ring), 0 10px 26px -6px rgba(0, 0, 0, 0.42);
-}
-
-body.light-theme .category-card:hover,
-body.light-theme .issue-card:hover {
-  border-color: rgba(2, 132, 199, 0.35);
-  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.12);
-}
-
-/* Refined search input surface */
-.search-wrapper,
-.search-bar-container {
-  transition: var(--transition-smooth);
-}
-
-.search-input:focus {
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16), 0 8px 24px rgba(0, 0, 0, 0.24);
-}
-
-/* Crisp pill & badge spacing */
-.urgency-pill {
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  box-shadow: var(--surface-ring);
-}
-
-body.light-theme .urgency-pill {
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-}
-
-/* Modal & Login card polish */
-.modal,
-.login-gate-card {
-  box-shadow: var(--surface-ring), 0 28px 64px -12px rgba(0, 0, 0, 0.62);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-body.light-theme .modal,
-body.light-theme .login-gate-card {
-  box-shadow: 0 24px 56px -12px rgba(15, 23, 42, 0.18);
-  border-color: rgba(15, 23, 42, 0.1);
 }
 
 
