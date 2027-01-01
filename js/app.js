@@ -450,8 +450,13 @@ async function checkServerAndLoadData() {
   }
 
   // Fallback to IndexedDB / localStorage
+  const isCloudHost = location.hostname.endsWith('.pages.dev') || location.protocol === 'https:';
   AppState.serverMode = false;
-  updateConnectionStatus('server-error', 'Server Offline', 'Local server is closed. Double-click start_server.bat on Desktop to reconnect.');
+  if (isCloudHost) {
+    updateConnectionStatus('server-error', 'Reconnecting...', 'Could not reach Cloudflare API. Check your internet connection or click to retry.');
+  } else {
+    updateConnectionStatus('server-error', 'Server Offline', 'Local server is closed. Double-click start_server.bat on Desktop to reconnect.');
+  }
   await loadFromLocal();
   await runDatabaseMigrations();
   startServerHeartbeat();
@@ -596,12 +601,14 @@ function updateConnectionStatus(type, text, tooltip) {
 
 function startServerHeartbeat() {
   if (window._serverHeartbeatInterval) return;
+  let _heartbeatFailures = 0;
   window._serverHeartbeatInterval = setInterval(async () => {
     try {
       const res = await fetch('/api/status', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         if (data.mode === 'local_server' || data.mode === 'cloudflare') {
+          _heartbeatFailures = 0;
           AppState.serverType = data.mode;
           if (!AppState.serverMode) {
             AppState.serverMode = true;
@@ -620,9 +627,17 @@ function startServerHeartbeat() {
       }
     } catch (e) {}
 
+    _heartbeatFailures++;
+    if (_heartbeatFailures < 2) return;
+
     if (AppState.serverMode) {
       AppState.serverMode = false;
-      updateConnectionStatus('server-error', 'Server Offline', 'Local server was closed. Double-click start_server.bat on Desktop to reconnect.');
+      const isCloudHost = AppState.serverType === 'cloudflare' || location.hostname.endsWith('.pages.dev') || location.protocol === 'https:';
+      if (isCloudHost) {
+        updateConnectionStatus('server-error', 'Reconnecting...', 'Cloudflare API temporarily unreachable. Click to retry.');
+      } else {
+        updateConnectionStatus('server-error', 'Server Offline', 'Local server was closed. Double-click start_server.bat on Desktop to reconnect.');
+      }
     }
   }, 10000);
 }
