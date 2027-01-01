@@ -121,6 +121,30 @@
   ],
   "issues": [
     {
+      "id": "issue-1798804218418",
+      "categoryId": "brakes",
+      "title": "Active Brake Assist Not Available",
+      "shopUrgency": "",
+      "dashCodes": "Active Brake Assist Not Available",
+      "symptoms": [],
+      "driverSteps": [
+        "Need to complete reset",
+        "",
+        "1. Turn off the truck.",
+        "",
+        "2. Cycle the truck key at the key ring to ON and OFF sections 6 times.",
+        "",
+        "3. After 6th time set the key position to OFF and wait 5-10 seconds.",
+        "",
+        "4. After the set interval time start the truck."
+      ],
+      "images": [
+        "uploads/img_25ae4d3b_image.png"
+      ],
+      "notes": "",
+      "updatedAt": "2027-01-01T11:50:18.418Z"
+    },
+    {
       "id": "links-pdf-tools",
       "categoryId": "useful_links",
       "title": "PDF Scan, Merge & Edit Tools",
